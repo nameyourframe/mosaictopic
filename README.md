@@ -4,6 +4,7 @@ Setzt viele eigene Fotos zu einem großen Bild zusammen und bereitet druckfertig
 
 ## Schutz der Entwürfe
 
+- `js/sperre.js` sperrt bekannte verbotene Parolen. Sie werden nicht gezeichnet.
 - `js/pfeil.js` zeichnet einen Dartpfeil mit Schild über jede Vorschau, jede Szene und den gespeicherten Entwurf. Darunter wird das Mosaik gar nicht erst gezeichnet, die Stelle lässt sich also nicht freilegen.
 - Das vollständige Mosaik entsteht erst für die Bestellung und geht dann an den Bestellserver.
 - Die Vorschau wird verdeckt, sobald das Fenster den Fokus verliert oder die Taste für Bildschirmfotos gedrückt wird. Jedes Bildschirmfoto verhindern kann eine Webseite nicht.

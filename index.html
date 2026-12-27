@@ -23,12 +23,12 @@
 <script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1">
-<link rel="stylesheet" href="css/studio.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/studio.css?v=2">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=1"></script>
+<script src="js/startfilm.js?v=2"></script>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="hinweis-datei" id="dateihinweis" hidden>Du hast die Seite direkt als Datei geöffnet. Der Generator läuft nur über eine Internetadresse, zum Beispiel über GitHub Pages. Wie das geht, steht in der Datei README.md.</div>
 
@@ -51,14 +51,25 @@
     <div class="bandspur" id="bandspur" tabindex="0"></div>
   </section>
 
+  <section class="eignung" id="eignung">
+    <div class="eignungkopf"><h2>Welche Bilder eignen sich?</h2><a class="bandki" href="#ki"><b>KI</b>Fotos mit KI erzeugt</a></div>
+    <div class="eignungpaar">
+      <div><h3>Hauptbild</h3>
+        <div class="vergleichspaar"><figure class="ja"><img src="img/eignung/haupt-ja.webp" alt="Mosaik eines Hundekopfs, das Tier ist sofort zu erkennen" loading="lazy" width="640" height="480"><figcaption>Ein Motiv, groß im Bild</figcaption></figure><figure class="nein"><img src="img/eignung/haupt-nein.webp" alt="Mosaik eines Marktstands, einzelne Dinge sind nicht zu erkennen" loading="lazy" width="640" height="480"><figcaption>Viele kleine Einzelheiten</figcaption></figure></div>
+        <ul><li class="ja">Gesicht, Paar, Haustier oder Auto, nah aufgenommen</li><li class="ja">Klare Farben, gutes Licht, ruhiger Hintergrund</li><li class="nein">Gruppen mit kleinen Gesichtern, dunkle oder flaue Bilder</li></ul></div>
+      <div><h3>Fotos</h3>
+        <div class="vergleichspaar"><figure class="ja"><img src="img/eignung/fotos-ja.webp" alt="Ausschnitt eines Mosaiks aus vielen verschiedenen Fotos" loading="lazy" width="640" height="480"><figcaption>Viele verschiedene Fotos</figcaption></figure><figure class="nein"><img src="img/eignung/fotos-nein.webp" alt="Ausschnitt eines Mosaiks, in dem sich wenige Fotos ständig wiederholen" loading="lazy" width="640" height="480"><figcaption>Wenige Fotos, oft wiederholt</figcaption></figure></div>
+        <ul><li class="ja">Ab 100 Fotos, hell, dunkel und bunt gemischt</li><li class="ja">Menschen, Tiere, Reisen, Feste, Essen, dazu Himmel, Wiese und Strand</li><li class="nein">Serienbilder, Bildschirmfotos und Bilder mit viel Text</li></ul></div>
+    </div>
+  </section>
+
   <section class="fragen" id="fragen">
     <h2>Häufige Fragen</h2>
     <div class="fragenliste">
-    <details><summary>Wie viele Fotos brauche ich?</summary><p>Mindestens 30. Ab 100 wird es abwechslungsreich, bis zu 1.000 sind möglich. Hast Du weniger, wiederholen sich die Fotos öfter. Gut ist eine Mischung aus hellen, dunklen und bunten Bildern.</p></details>
+    <details><summary>Wie viele Fotos brauche ich?</summary><p>Mindestens 30. Ab 100 wird es abwechslungsreich, bis zu 1.000 sind möglich. Hast Du weniger, wiederholen sich die Fotos öfter.</p></details>
     <details><summary>Werden meine Fotos hochgeladen?</summary><p>Nein. Das Mosaik wird in Deinem Browser berechnet, Deine Bilder verlassen Dein Gerät nicht. Erst wenn Du das Original bestellst, wird das fertige Mosaik übertragen. Mehr steht im <a href="#datenschutz">Datenschutz</a>.</p></details>
     <details><summary>Warum steckt ein Dartpfeil in meinem Mosaik?</summary><p>Er schützt Deinen Entwurf vor dem Kopieren. Unter Pfeil und Schild wird Dein Mosaik gar nicht erst gezeichnet, auch eine KI kann es dort nicht freilegen. In der Originaldatei, die Du nach dem Bezahlen bekommst, gibt es keinen Dartpfeil. Sie ist vollständig und scharf.</p></details>
     <details><summary>Wie bekomme ich das Original?</summary><p>Du gestaltest kostenlos und bestellst erst, wenn Dir alles gefällt. Nach der Zahlung mit PayPal oder Kreditkarte kommen die Dateien und die Rechnung automatisch an Deine E-Mail-Adresse.</p></details>
-    <details><summary>Welches Hauptbild eignet sich?</summary><p>Ein klares Motiv mit kräftigen Farben, am besten ein Gesicht oder zwei. Viele kleine Einzelheiten gehen in den Kacheln verloren. Wichtige Stellen kannst Du als echtes Foto stehen lassen.</p></details>
     <details><summary>Wie groß sollte der Druck sein?</summary><p>Mit Kacheln von 2,5 cm erkennst Du jedes Foto gut. Auf 80 × 60 cm passen dann rund 770 Plätze, auf 120 × 90 cm etwa 1.730. Je mehr Plätze, desto deutlicher wird das große Bild.</p></details>
     <details><summary>Welche Datei braucht die Druckerei?</summary><p>Für Poster und Leinwand das PNG mit Hintergrund, für Shirts, durchsichtiges Acrylglas und Metall das transparente PNG. 300 dpi sind der übliche Wert. MosaicTopic verkauft keine Drucke, die Druckerei suchst Du selbst aus.</p></details>
     <details><summary>Was ist mit KI entstanden?</summary><p>Die Räume, die Personen und alle Beispielfotos. Dein Mosaik ist reine Rechnung, ohne KI. Alles Weitere steht in den <a href="#ki">KI-Hinweisen</a>.</p></details>
@@ -134,7 +145,7 @@
       <section class="schritt" data-s="haupt">
         <h2 class="hauptkopf"><button type="button" id="k-haupt" aria-expanded="false" aria-controls="l-haupt"><i class="zahl" aria-hidden="true"></i><span><b>Hauptbild</b><small data-wert="haupt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
         <div class="hauptleib" id="l-haupt" role="region" aria-labelledby="k-haupt" hidden>
-        <div class="hauptfeld" id="hauptfeld"><canvas id="hauptmini" width="220" height="165" aria-hidden="true"></canvas><div><label class="knopf datei"><span id="hauptknopftext">Hauptbild auswählen</span><input type="file" id="hauptdatei" accept="image/*,.heic,.heif"></label><p class="klein" data-wenn="haupt=nein">Dieses Bild soll aus Deinen Fotos entstehen. Hier siehst Du ein Beispiel.</p><p class="rechtezeile">Nimm nur Bilder, die Du verwenden darfst.</p><p class="meldung" id="hauptmeldung" role="status"></p></div></div>
+        <div class="hauptfeld" id="hauptfeld"><canvas id="hauptmini" width="220" height="165" aria-hidden="true"></canvas><div><label class="knopf datei"><span id="hauptknopftext">Hauptbild auswählen</span><input type="file" id="hauptdatei" accept="image/*,.heic,.heif"></label><p class="klein" data-wenn="haupt=nein">Dieses Bild soll aus Deinen Fotos entstehen. Hier siehst Du ein Beispiel.</p><p class="rechtezeile">Nimm nur Bilder, die Du verwenden darfst.</p><p class="meldung" id="hauptmeldung" role="status"></p><p class="tippzeile"><button type="button" class="linkknopf" data-tipps>Welche Bilder eignen sich?</button></p></div></div>
         <details class="unter" data-u="ausschnitt"><summary><b>Ausschnitt</b><span class="wert" data-wert="ausschnitt"></span></summary><div class="unterleib">
 <label class="regler"><span>Vergrößern</span><input type="range" min="1" max="4" step="0.02" data-k="hz"></label><label class="regler"><span>Links, rechts</span><input type="range" min="0" max="1" step="0.01" data-k="hx"></label><label class="regler"><span>Oben, unten</span><input type="range" min="0" max="1" step="0.01" data-k="hy"></label><div class="zeile"><button type="button" class="knopf rand klein" id="hdrehen">Drehen</button><button type="button" class="knopf rand klein" id="hspiegeln">Spiegeln</button></div>
         </div></details>
@@ -143,7 +154,7 @@
         </div></details>
         <details class="unter" data-u="aussenform"><summary><b>Außenform</b><span class="wert" data-wert="aussenform"></span></summary><div class="unterleib">
 <div class="kachelwahl aussenwahl" id="aussenwahl" role="group" aria-label="Außenform"></div>
-<label class="feld" id="wortfeld" data-wenn="aussen=wort"><span>Deine Zahl oder Dein Wort</span><input type="text" maxlength="12" data-k="wort" placeholder="50"></label>
+<label class="feld" id="wortfeld" data-wenn="aussen=wort"><span>Deine Zahl oder Dein Wort</span><input type="text" maxlength="12" data-k="wort" placeholder="50"></label><p class="meldung fehler" id="wortsperre" hidden>Dieser Ausdruck ist gesperrt und wird nicht gezeichnet.</p>
 <div data-wenn="aussen=rund|kreis|oval|herz|wabe|stern|blume|haus|wort"><div class="segment zwei" role="radiogroup" aria-label="Kante der Form"><label><input type="radio" name="kante" data-k="kante" value="genau"><span>Glatt geschnitten</span></label><label><input type="radio" name="kante" data-k="kante" value="kachel"><span>Ganze Kacheln</span></label></div></div>
         </div></details>
         <details class="unter" data-u="klarteil"><summary><b>Klarer Bereich</b><span class="wert" data-wert="klarteil"></span></summary><div class="unterleib">
@@ -152,7 +163,7 @@
 <div data-wenn="klarda=true"><label class="regler"><span>Größe</span><input type="range" min="8" max="60" step="1" data-k="kr"><output data-o="kr"> %</output></label><label class="regler"><span>Links, rechts</span><input type="range" min="0" max="1" step="0.01" data-k="kx"></label><label class="regler"><span>Oben, unten</span><input type="range" min="0" max="1" step="0.01" data-k="ky"></label><label class="regler"><span>Weicher Rand</span><input type="range" min="0" max="90" step="2" data-k="kw"><output data-o="kw"> %</output></label></div>
         </div></details>
         <details class="unter" data-u="textteil"><summary><b>Text im Bild</b><span class="wert" data-wert="textteil"></span></summary><div class="unterleib">
-<label class="feld"><span>Name, Datum oder Widmung</span><input type="text" maxlength="60" data-k="text" placeholder="Zum Beispiel: Für Oma, 2026"></label>
+<label class="feld"><span>Name, Datum oder Widmung</span><input type="text" maxlength="60" data-k="text" placeholder="Zum Beispiel: Für Oma, 2026"></label><p class="meldung fehler" id="textsperre" hidden>Dieser Ausdruck ist gesperrt und wird nicht gezeichnet.</p>
 <div data-wenn="textda=ja"><div class="segment zwei" role="radiogroup" aria-label="Schrift"><label><input type="radio" name="ts" data-k="ts" value="dela"><span>Kräftig</span></label><label><input type="radio" name="ts" data-k="ts" value="figtree"><span>Schlicht</span></label></div><div class="segment drei" role="radiogroup" aria-label="Lage des Textes"><label><input type="radio" name="tp" data-k="tp" value="oben"><span>Oben</span></label><label><input type="radio" name="tp" data-k="tp" value="mitte"><span>Mitte</span></label><label><input type="radio" name="tp" data-k="tp" value="unten"><span>Unten</span></label></div><label class="regler"><span>Schriftgröße</span><input type="range" min="3" max="30" step="0.5" data-k="tg"><output data-o="tg"> %</output></label><div class="farbzeile" data-farbe="tc"><span>Schriftfarbe</span></div><div class="segment drei" role="radiogroup" aria-label="Hinterlegung"><label><input type="radio" name="tk" data-k="tk" value="auto"><span>Mit Rand</span></label><label><input type="radio" name="tk" data-k="tk" value="balken"><span>Auf Balken</span></label><label><input type="radio" name="tk" data-k="tk" value="ohne"><span>Ohne</span></label></div></div>
         </div></details>
         </div>
@@ -236,7 +247,7 @@
     <aside class="namenspalte" id="fotoplatz2" aria-label="Deine Fotos"><div class="namenbox fotobox" id="fotobox">
       <div class="namenboxkopf"><h2 id="t-fotos" tabindex="-1">Fotos</h2><span id="fotozahl2"></span></div>
       <div class="fotoknoepfe"><label class="knopf datei">Fotos hinzufügen<input type="file" id="fotodateien" accept="image/*,.heic,.heif" multiple></label><label class="knopf rand datei" id="ordnerknopf">Ganzer Ordner<input type="file" id="fotoordner" webkitdirectory multiple></label></div>
-      <p class="fotozeilenstand" id="fotozahl" role="status"></p><progress id="fotofortschritt" max="1" value="0" hidden></progress><p class="meldung" id="fotomeldung" role="status"></p>
+      <p class="fotozeilenstand" id="fotozahl" role="status"></p><p class="tippzeile"><button type="button" class="linkknopf" data-tipps>Welche Bilder eignen sich?</button></p><progress id="fotofortschritt" max="1" value="0" hidden></progress><p class="meldung" id="fotomeldung" role="status"></p>
       <p class="doppelt" id="doppelt" hidden><span></span> <button type="button" class="linkknopf">Doppelte entfernen</button></p>
       <div class="fotoleer" id="fotoleer"><svg viewBox="0 0 120 84" aria-hidden="true"><g><rect x="8" y="16" width="44" height="34" transform="rotate(-8 30 33)"/><rect x="62" y="10" width="44" height="34" transform="rotate(7 84 27)"/><rect x="36" y="40" width="46" height="36" transform="rotate(-2 59 58)"/></g><path d="M59 48v20M49 58h20"/></svg><p>Zieh viele Fotos hierher oder tipp auf den Knopf. Sie bleiben auf Deinem Gerät.</p></div>
       <ul class="fotoliste" id="fotoliste" hidden></ul>
@@ -265,6 +276,10 @@
   <div class="akopf"><h2 id="at" tabindex="-1">Anleitung</h2><button type="button" class="knopf klein" id="anleitungzu">Schließen</button></div>
   <div class="ainhalt"><ol class="bilderfolge" data-bilder></ol></div>
 </dialog>
+<dialog id="tipps" class="anleitung" aria-labelledby="tt">
+  <div class="akopf"><h2 id="tt" tabindex="-1">Welche Bilder eignen sich?</h2><button type="button" class="knopf klein" id="tippszu">Schließen</button></div>
+  <div class="ainhalt eignung" id="tippinhalt"></div>
+</dialog>
 <dialog id="rechte" class="rechte" aria-labelledby="rt">
   <form method="dialog" id="rechteform" novalidate>
     <h2 id="rt" tabindex="-1">Darfst Du die Bilder verwenden?</h2>
@@ -291,7 +306,7 @@
   <h2>1. Wer dahintersteht</h2><p>MosaicTopic ist ein Angebot von Max Kober. Anschrift und E-Mail stehen im <a href="#impressum">Impressum</a>. Diese Bedingungen gelten, wenn Du mit MosaicTopic ein Mosaik gestaltest. Vor dem Bestellen oder Speichern bestätigst Du sie mit einem Haken. Gestalten und der Entwurf mit Dartpfeil sind kostenlos. Das Original ohne Dartpfeil kostet Geld. Dafür gelten zusätzlich die Bestellbedingungen, die Du vor dem Bezahlen siehst.</p>
   <h2>2. Was MosaicTopic macht</h2><p>MosaicTopic ist ein Werkzeug, das in Deinem Browser läuft. Beim Gestalten bleiben Deine Bilder auf Deinem Gerät. Ich bekomme sie nicht zu sehen und kann sie deshalb auch nicht prüfen. Erst wenn Du ein Original bestellst, wird das fertige Mosaik an den Bestellserver übertragen, damit er die Dateien erzeugen kann. Drucke verkaufe ich nicht.</p>
   <h2>3. Wofür Du verantwortlich bist</h2><p>Du entscheidest, welche Bilder und Texte Du verwendest und was Du mit dem fertigen Mosaik machst. Verwende nur Inhalte, für die Du die nötigen Rechte hast oder deren Nutzung das Gesetz erlaubt. Achte besonders auf:</p>
-  <ul><li>Fotos, auf denen andere Menschen zu erkennen sind, vor allem Kinder</li><li>Fotos, die jemand anderes aufgenommen hat</li><li>Logos, Marken und Vereinswappen</li><li>Bilder aus Filmen, Serien, Spielen und Comics, Kunstwerke, Buch- und Albumcover</li></ul>
+  <ul><li>Fotos, auf denen andere Menschen zu erkennen sind, vor allem Kinder</li><li>Fotos, die jemand anderes aufgenommen hat</li><li>Logos, Marken und Vereinswappen</li><li>Bilder aus Filmen, Serien, Spielen und Comics, Kunstwerke, Buch- und Albumcover</li><li>verbotene Zeichen und Parolen, bekannte sperrt die Seite</li></ul>
   <p>Inhalte, die gegen Gesetze verstoßen oder andere Menschen herabsetzen, darfst Du mit MosaicTopic nicht verarbeiten.</p>
   <h2>4. Privat drucken, verkaufen, zeigen</h2><p>Einzelne Ausdrucke für Dich privat können auch bei geschützten Inhalten erlaubt sein. Willst Du ein Mosaik verkaufen, damit werben oder es öffentlich zeigen, brauchst Du in der Regel die Erlaubnis der Rechteinhaber und der abgebildeten Menschen. Kläre das vorher. Eine Druckerei darf einen Auftrag ablehnen.</p>
   <h2>5. Was an MosaicTopic geschützt ist</h2><p>Name, Logo, Texte, Gestaltung, Programmcode und Film dieser Seite gehören Max Kober, soweit sie nicht unter den Lizenzen anderer stehen. Dein fertiges Mosaik darfst Du drucken lassen, verschenken und zeigen. Punkt 4 gilt auch dabei.</p>
@@ -340,22 +355,25 @@
   <h2>Entwurf merken</h2><p>Deine Einstellungen bleiben nur erhalten, solange der Browser-Tab offen ist. Sie liegen im Sitzungsspeicher Deines Browsers. Willst Du sie später wiederfinden, setz den Haken. Bilder gehören nicht dazu, die wählst Du dann neu aus.</p><p><label class="haken"><input type="checkbox" data-merken><span>Einstellungen auf diesem Gerät merken</span></label></p><p><button type="button" class="knopf rand" id="entwurfloeschen">Entwurf jetzt löschen</button> <span id="geloescht" role="status"></span></p><p>Damit die Seite auch ohne Netz startet, speichert der Browser außerdem ihre Dateien. Angaben über Dich sind darin nicht enthalten.</p>
   <h2>Aufruf der Seite</h2><p>Die Seite liegt bei GitHub Pages, einem Dienst der GitHub Inc., USA. Beim Aufruf verarbeitet GitHub Deine IP-Adresse, um die Seite auszuliefern und den Betrieb zu sichern. Rechtsgrundlage ist Artikel 6 Absatz 1 Buchstabe f DSGVO, das berechtigte Interesse daran, die Seite sicher und zuverlässig bereitzustellen. Dabei können Daten in die USA gelangen. GitHub ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert. Einzelheiten stehen in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
   <h2>Keine Statistik</h2><p>Die Seite zählt keine Besuche und bindet keine fremden Dienste ein. Alle Schriften werden von der Seite selbst geladen.</p>
+  <h2>Wenn Du mir schreibst</h2><p>Schreibst Du mir eine E-Mail, nutze ich Deine Adresse und Deine Nachricht nur, um zu antworten. Rechtsgrundlage ist Artikel 6 Absatz 1 Buchstabe b oder f DSGVO. Das Postfach liegt bei WEB.DE, einem Dienst der 1&amp;1 Mail &amp; Media GmbH in Deutschland. Ist alles geklärt, lösche ich die Nachricht, soweit ich sie nicht aufbewahren muss.</p>
   <h2>Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. In Rheinland-Pfalz ist das der Landesbeauftragte für den Datenschutz und die Informationsfreiheit.</p>
+  <h2>Dein Widerspruchsrecht</h2><p><b>Verarbeite ich Daten aufgrund eines berechtigten Interesses, kannst Du jederzeit aus Gründen Deiner besonderen Situation widersprechen. Eine E-Mail an mkober2008@web.de genügt.</b></p>
 </div>
 </main>
 
 <footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Räume, Personen und Beispielfotos sind mit KI erzeugt.</a></p><nav aria-label="Rechtliches"><button type="button" class="linkknopf" id="filmnochmal">Startfilm ansehen</button><a href="#nutzungsbedingungen">Nutzungsbedingungen</a><a href="#ki">KI-Hinweise</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav></footer>
 
-<script src="js/mosaik.js?v=1"></script>
-<script src="js/export.js?v=1"></script>
-<script src="js/scene.js?v=1"></script>
-<script src="js/farben.js?v=1"></script>
-<script src="js/grund.js?v=1"></script>
-<script src="js/buehne.js?v=1"></script>
-<script src="js/pfeil.js?v=1"></script>
-<script src="js/schutz.js?v=1"></script>
-<script src="js/beispiele.js?v=1"></script>
-<script src="js/kasse.js?v=1" data-server="" data-shop="mosaik"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/mosaik.js?v=2"></script>
+<script src="js/export.js?v=2"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/farben.js?v=2"></script>
+<script src="js/grund.js?v=2"></script>
+<script src="js/buehne.js?v=2"></script>
+<script src="js/pfeil.js?v=2"></script>
+<script src="js/schutz.js?v=2"></script>
+<script src="js/beispiele.js?v=2"></script>
+<script src="js/kasse.js?v=2" data-server="" data-shop="mosaik"></script>
+<script src="js/sperre.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -245,7 +245,12 @@
   /* ---------- 2 Hauptbild ---------- */
   function meldung(id, t, bad) { var m = $(id); m.className = 'meldung' + (bad ? ' fehler' : ''); m.textContent = t; }
   var UNLESBAR = 'Dieses Bild kann Dein Browser nicht öffnen. Speichere es als JPG oder PNG und versuche es noch einmal.';
-  $('#hauptdatei').addEventListener('change', function () { var f = this.files[0]; if (!f) return; meldung('#hauptmeldung', 'Bild wird geladen …'); this.value = ''; lesen(f, 3200).then(hauptNehmen).then(function () { meldung('#hauptmeldung', Math.max(R.haupt._w, R.haupt._h) < 900 ? 'Das Bild ist klein. Für ein Mosaik reicht es, für einen klaren Bereich nimm lieber ein größeres.' : ''); }).catch(function () { meldung('#hauptmeldung', UNLESBAR, true); }); });
+  $('#hauptdatei').addEventListener('change', function () { var f = this.files[0]; if (!f) return; meldung('#hauptmeldung', 'Bild wird geladen …'); this.value = ''; lesen(f, 3200).then(hauptNehmen).then(function () { meldung('#hauptmeldung', Math.max(R.haupt._w, R.haupt._h) < 900 ? 'Das Bild ist klein. Für ein Mosaik reicht es, für einen klaren Bereich nimm lieber ein größeres.' : lichtHinweis()); }).catch(function () { meldung('#hauptmeldung', UNLESBAR, true); }); });
+  /* Zu dunkle oder flaue Hauptbilder werden im Mosaik schwer erkennbar */
+  function lichtHinweis() {
+    var c = Pfeil.mk(48, 48), x = c.getContext('2d', { willReadFrequently: true }), p, i, g, s = 0, q = 0, n = 2304; x.imageSmoothingQuality = 'high'; x.drawImage(R.haupt, 0, 0, 48, 48); p = x.getImageData(0, 0, 48, 48).data; for (i = 0; i < p.length; i += 4) { g = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2]; s += g; q += g * g; } s /= n; q = Math.sqrt(Math.max(0, q / n - s * s));
+    return s < 62 ? 'Das Bild ist recht dunkel. Unter „Bild einstellen“ kannst Du es aufhellen.' : q < 30 ? 'Das Bild hat wenig Kontrast. Unter „Bild einstellen“ kannst Du ihn erhöhen.' : '';
+  }
   function hauptNehmen(c) {
     R.haupt = c; S.hz = 1; S.hx = S.hy = 0.5; S.hdreh = 0; S.hspiegel = false; S.klar = false; S.hb = S.hk = S.hs = 0; var quer = c.width > c.height * 1.04, hoch = c.height > c.width * 1.04; if (!S.lagefest && (quer && S.hcm > S.wcm || hoch && S.wcm > S.hcm)) { var t = S.wcm; S.wcm = S.hcm; S.hcm = t; } S.verh = quer ? 'quer' : hoch ? 'hoch' : 'quadrat'; autoPrint();
     R.view = 'motiv'; R.neu = true; kategorien(); changed(true); if (S.step === 'haupt') { $$('#l-haupt details.unter').forEach(function (d) { d.open = d.dataset.u === 'ausschnitt'; }); }
@@ -271,7 +276,7 @@
     else P.rect(0, 0, w, h); P.closePath(); return P;
   }
   function formFuellen(x, w, h) { // Außenform als Fläche zeichnen
-    if (S.aussen !== 'wort') { x.fill(umriss(S.aussen, w, h)); return; } var t = (S.wort.trim() || '50').slice(0, 12); x.save(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = '400 100px Dela'; var m = x.measureText(t), tw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, th = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, k = Math.min(w / tw, h / th); x.translate(w / 2, h / 2); x.scale(k, k); x.fillText(t, (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); x.restore();
+    if (S.aussen !== 'wort') { x.fill(umriss(S.aussen, w, h)); return; } var t = (Sperre.rein(S.wort.trim()) || '50').slice(0, 12); x.save(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = '400 100px Dela'; var m = x.measureText(t), tw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, th = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, k = Math.min(w / tw, h / th); x.translate(w / 2, h / 2); x.scale(k, k); x.fillText(t, (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); x.restore();
   }
   function maske(w, h) { var c = Pfeil.mk(w, h), x = c.getContext('2d'); x.fillStyle = '#000'; formFuellen(x, c.width, c.height); return c; }
   AUSSEN.forEach(function (f) { var c = '<canvas width="96" height="96"></canvas>', b = el('button', { type: 'button', 'data-a': f[0] }, c + '<span>' + f[1] + '</span>'); b.onclick = function () { set('aussen', f[0]); if (f[0] === 'wort') $('#wortfeld input').focus({ preventScroll: true }); }; $('#aussenwahl').appendChild(b); });
@@ -287,8 +292,11 @@
     Promise.all([eins(), eins(), eins()]).then(function () { bar.hidden = true; doppelte(); meldung('#fotomeldung', (kaputt ? kaputt === 1 ? 'Ein Bild konnte Dein Browser nicht öffnen. ' : kaputt + ' Bilder konnte Dein Browser nicht öffnen. ' : '') + (zuviel ? 'Mehr als 1.000 Fotos gehen nicht, ' + zuviel + ' blieben draußen.' : ''), !!kaputt); fotoStand(); R.neu = true; kategorien(); changed(true); });
   }
   $('#fotodateien').addEventListener('change', function () { var l = [].slice.call(this.files); this.value = ''; if (l.length) ladeFotos(l); }); $('#fotoordner').addEventListener('change', function () { var l = [].slice.call(this.files); this.value = ''; if (l.length) ladeFotos(l); }); $('#ordnerknopf').hidden = !('webkitdirectory' in $('#fotoordner')) || matchMedia('(pointer:coarse)').matches;
+  function licht(c) { var k = licht.c || (licht.c = Pfeil.mk(8, 8)), x = k.getContext('2d', { willReadFrequently: true }), p, i, s = 0; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, 8, 8); p = x.getImageData(0, 0, 8, 8).data; for (i = 0; i < 256; i += 4) s += .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2]; return s / 64; }
+  /* Ohne dunkle Fotos fehlen Haare und Schatten, ohne helle fehlt der Himmel */
+  function mischung() { var n = R.fotos.length, d = R.fotos.filter(function (o) { return o.licht < 80; }).length / n, h = R.fotos.filter(function (o) { return o.licht > 160; }).length / n; return d < .05 ? 'Nimm noch ein paar dunkle Fotos dazu, zum Beispiel vom Abend oder aus dem Wald.' : h < .05 ? 'Nimm noch ein paar helle Fotos dazu, zum Beispiel Himmel, Schnee oder Strand.' : ''; }
   function kachelDazu(o) {
-    var u = $('#fotoliste'), li = el('li', { 'data-id': o.id }), c = Pfeil.mk(112, 112), x = c.getContext('2d'), d = decken(o.bild.width, o.bild.height, 112, 112, 1, .5, .4); x.imageSmoothingQuality = 'high'; x.drawImage(o.bild, d.x, d.y, d.w, d.h); li.appendChild(c);
+    var u = $('#fotoliste'), li = el('li', { 'data-id': o.id }), c = Pfeil.mk(112, 112), x = c.getContext('2d'), d = decken(o.bild.width, o.bild.height, 112, 112, 1, .5, .4); x.imageSmoothingQuality = 'high'; x.drawImage(o.bild, d.x, d.y, d.w, d.h); li.appendChild(c); o.licht = licht(c);
     var a = el('button', { type: 'button', class: 'lieb', 'aria-pressed': 'false', 'aria-label': 'Lieblingsfoto', title: 'Lieblingsfoto: kommt öfter vor' }, STERN), b = el('button', { type: 'button', class: 'fort', 'aria-label': 'Foto entfernen', title: 'Foto entfernen' }, MUELL); a.onclick = function () { o.g = o.g === 3 ? 1 : 3; a.setAttribute('aria-pressed', String(o.g === 3)); li.classList.toggle('liebling', o.g === 3); changed(true); }; b.onclick = function () { weg([o]); }; li.appendChild(a); li.appendChild(b); u.appendChild(li); o.li = li;
   }
   function weg(l) { l.forEach(function (o) { var i = R.fotos.indexOf(o); if (i >= 0) R.fotos.splice(i, 1); if (o.li) o.li.remove(); }); S.fest = []; doppelte(); fotoStand(); kategorien(); changed(true); }
@@ -298,7 +306,7 @@
   $('#doppelt button').onclick = function () { weg(R.doppelt || []); };
   function fotoStand() {
     var n = R.fotos.length; $('#fotozahl2').textContent = n || ''; $('#fotoleer').hidden = !!n; $('#fotoliste').hidden = !n; $('#fotosleeren').hidden = !n; $('#auffuellen').hidden = !n || n >= MIND;
-    $('#fotozahl').textContent = !n ? 'Noch Beispielfotos. Nimm mindestens 30 eigene.' : n < MIND ? 'Noch ' + (MIND - n) + ' bis zum Mindestmaß von 30' : n < 100 ? 'Gut. Ab 100 wird es abwechslungsreicher.' : 'Sehr gut, viel Abwechslung.';
+    $('#fotozahl').textContent = !n ? 'Noch Beispielfotos. Nimm mindestens 30 eigene.' : n < MIND ? 'Noch ' + (MIND - n) + ' bis zum Mindestmaß von 30' : mischung() || (n < 100 ? 'Gut. Ab 100 wird es abwechslungsreicher.' : 'Sehr gut, viel Abwechslung.');
   }
 
   /* ---------- 4 Kacheln ---------- */
@@ -384,6 +392,7 @@
     $('#pngbgtext').textContent = cl ? (S.out === 'ohne' ? 'Mit der Stofffarbe, nur zum Ansehen' : 'Das Mosaik mit Deiner Fläche dahinter') : 'Für Poster und Leinwand'; var luecke = S.margin > 0 || S.fuge > 0 || S.aussen !== 'rechteck' || S.form === 'kreis' || S.form === 'herz' || cl, leer = luecke && (S.out === 'ohne' || klar()); $('#hgfehlt').hidden = !leer; $('#paketbg').classList.toggle('offen', leer); $('#hgfehlttext').textContent = klar() ? 'Er ist noch teilweise durchsichtig. Diese Stellen bleiben auch im PNG mit Hintergrund durchsichtig.' : cl ? 'Das PNG mit Hintergrund zeigt dann nur die Stofffarbe.' : 'Rand und Fugen werden im PNG mit Hintergrund dann einfach weiß.';
     if (S.step === 'produkt' || S.step === 'haupt') farbtafel(); werte(); musterBilder(); formats(); $('#wandmitte').hidden = cl || R.view !== 'szene' || !(Math.abs(S.wall[0]) > 0.5 || Math.abs(S.wall[1]) > 0.5); $('#kitag').hidden = !(R.view === 'szene' || nurDemo() || !R.haupt); $('#kitagtext').textContent = R.view === 'szene' ? 'Szene mit KI erzeugt' : 'Beispielfotos mit KI erzeugt';
     var dw = $('#dpiwahl'), pre = ['100', '150', '200', '300', '400', '600'].indexOf(String(S.dpi)) >= 0 && !dw._own; dw.value = pre ? String(S.dpi) : 'eigen'; $('#dpieigen').hidden = pre;
+    $('#textsperre').hidden = !Sperre.treffer(S.text); $('#wortsperre').hidden = !Sperre.treffer(S.wort);
     var fehlt = !R.haupt ? 'haupt' : R.fotos.length < MIND ? 'fotos' : '', zu = $('#zuwenig'); zu.hidden = !fehlt; if (fehlt) { zu.innerHTML = (fehlt === 'haupt' ? 'Lade zuerst Dein eigenes Hauptbild hoch.' : R.fotos.length ? 'Es fehlen noch ' + (MIND - R.fotos.length) + ' eigene Fotos.' : 'Lade mindestens 30 eigene Fotos hoch.') + ' <button type="button" class="linkknopf">' + (fehlt === 'haupt' ? 'Zum Hauptbild' : 'Zu den Fotos') + '</button>'; $('button', zu).onclick = function () { if (fehlt === 'fotos' && breit.matches) $('#fotobox .knopf').focus(); else auf(fehlt); }; }
     var ja = $('#agbja').checked; $('#agbhinweis').hidden = ja; $('#speichern').disabled = !!fehlt || !ja || !R.plan; $('#entwurf').disabled = $('#teilen').disabled = !ja || !R.plan; if (S.step === 'datei') quality(); kachelText();
   }
@@ -404,7 +413,7 @@
 
   /* ================= Mosaik berechnen ================= */
   /* Ein Helfer rechnet schnell für die Vorschau, ein zweiter danach gründlich. Alles bleibt im Browser. */
-  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=1'); } catch (e) {} return w; }
+  function helfer() { var w = null; try { w = new Worker('js/mosaik-helfer.js?v=2'); } catch (e) {} return w; }
   var schnell = helfer(), fein = null, wartet = {}, nr = 0;
   if (schnell) schnell.onmessage = function (e) { var d = e.data, f = wartet[d.nr]; if (!f) return; delete wartet[d.nr]; f(d); };
   function frage(q) { return new Promise(function (ok) { q.nr = ++nr; if (schnell) { wartet[q.nr] = ok; schnell.postMessage(q); } else setTimeout(function () { ok(q.art === 'merkmal' ? { m: Mosaik.merkmal(q.rgba, q.w, q.h, q.ar) } : { plan: Mosaik.plane(q.auftrag) }); }, 0); }); }
@@ -441,7 +450,7 @@
   }
   var gross = { k: '' }; function hauptGross(w, h) { var k = [haupt()._id, Math.round(w), Math.round(h), S.hz, S.hx, S.hy, S.hdreh, S.hspiegel, S.hb, S.hk, S.hs, S.hl].join(); if (gross.k !== k) gross = { k: k, c: hauptBild(w, h) }; return gross.c; }
   /* Text über dem Mosaik, zum Beispiel Name und Datum */
-  function textDaten(mw, mh) { var t = S.text.trim(); if (!t) return null; var x = textDaten.x || (textDaten.x = document.createElement('canvas').getContext('2d')), px = S.tg / 100 * mh, f = function (q) { return S.ts === 'dela' ? '400 ' + q + "px Dela,'Arial Black',sans-serif" : '700 ' + q + 'px Figtree,Arial,sans-serif'; }; x.font = f(100); var b = x.measureText(t).width / 100; if (b * px > mw * .92) px = mw * .92 / b; return { t: t, px: px, font: f(px), x: mw / 2, y: S.tp === 'oben' ? px * 1.05 : S.tp === 'mitte' ? mh / 2 + px * .36 : mh - px * .5, b: b * px }; }
+  function textDaten(mw, mh) { var t = Sperre.rein(S.text.trim()); if (!t) return null; var x = textDaten.x || (textDaten.x = document.createElement('canvas').getContext('2d')), px = S.tg / 100 * mh, f = function (q) { return S.ts === 'dela' ? '400 ' + q + "px Dela,'Arial Black',sans-serif" : '700 ' + q + 'px Figtree,Arial,sans-serif'; }; x.font = f(100); var b = x.measureText(t).width / 100; if (b * px > mw * .92) px = mw * .92 / b; return { t: t, px: px, font: f(px), x: mw / 2, y: S.tp === 'oben' ? px * 1.05 : S.tp === 'mitte' ? mh / 2 + px * .36 : mh - px * .5, b: b * px }; }
   function kontur() { return S.tk === 'ohne' ? '' : Grund.mix(S.tc, '#000000', 0) && Scene.lum(S.tc) > .5 ? '#1b1a1f' : '#ffffff'; }
   function beschriften(x, ox, oy, mw, mh) { var d = textDaten(mw, mh); if (!d) return; x.save(); x.translate(ox, oy); x.font = d.font; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; var k = kontur(); if (S.tk === 'balken') { x.fillStyle = k; x.fillRect(d.x - d.b / 2 - d.px * .35, d.y - d.px * .98, d.b + d.px * .7, d.px * 1.3); } else if (k) { x.strokeStyle = k; x.lineWidth = d.px * .2; x.strokeText(d.t, d.x, d.y); } x.fillStyle = S.tc; x.fillText(d.t, d.x, d.y); x.restore(); }
   function motivKey() { return [R.stand, S.fuge, S.eck, S.rahmen, S.schatten, S.kante, S.kw, S.text, S.ts, S.tg, S.tc, S.tk, S.tp, S.fl, S.margin].join(); }
@@ -583,6 +592,7 @@
   function anleitung() {
     $$('[data-bilder]').forEach(function (o) { o.innerHTML = BILDER.map(function (b, i) { return '<li data-nr="' + (i + 1) + '" data-s="' + b[3] + '"><img src="img/anleitung/' + (EN ? 'en-' : '') + (i + 1) + '.webp" alt="' + esc(b[2]) + '" loading="lazy" width="760" height="760"><h4><b>' + (i + 1) + '</b><span>' + b[0] + '</span></h4><p>' + b[1] + '</p></li>'; }).join(''); });
     var d = $('#anleitung'); $$('[data-anleitung]').forEach(function (b) { b.onclick = function () { $$('[data-nr]', d).forEach(function (l) { l.classList.toggle('hier', !$('#ansicht-studio').hidden && l.dataset.s === S.step); }); d.showModal(); $('.ainhalt', d).scrollTop = 0; $('#at').focus(); }; }); $('#anleitungzu').onclick = function () { d.close(); }; d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    var tp = $('#tipps'); $$('[data-tipps]').forEach(function (b) { b.onclick = function () { var z = $('#tippinhalt'); if (!z.firstChild) { z.appendChild($('#eignung .eignungpaar').cloneNode(true)); z.appendChild($('#eignung .bandki').cloneNode(true)); } tp.showModal(); z.scrollTop = 0; $('#tt').focus(); }; }); $('#tippszu').onclick = function () { tp.close(); }; tp.addEventListener('click', function (e) { if (e.target === tp) tp.close(); });
     $('#filmnochmal').onclick = function () { go('start'); window.scrollTo({ top: 0, behavior: 'instant' }); if (window.Startfilm) Startfilm.spiel(true); };
   }
   /* Beispielfotos: ein Bogen mit 160 kleinen Bildern, alle mit KI erzeugt */

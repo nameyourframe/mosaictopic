@@ -23,12 +23,12 @@
 <script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1">
-<link rel="stylesheet" href="css/studio.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/studio.css?v=2">
 </head>
 <body>
 <div id="startfilm"></div>
-<script src="js/startfilm.js?v=1"></script>
+<script src="js/startfilm.js?v=2"></script>
 <a class="skip" href="#inhalt">Skip to content</a>
 <div class="hinweis-datei" id="dateihinweis" hidden>You opened this page directly as a file. The generator only runs from a web address, for example on GitHub Pages. The file README.md explains how.</div>
 
@@ -51,14 +51,25 @@
     <div class="bandspur" id="bandspur" tabindex="0"></div>
   </section>
 
+  <section class="eignung" id="eignung">
+    <div class="eignungkopf"><h2>Which pictures work best?</h2><a class="bandki" href="#ki"><b>AI</b>Photos made with AI</a></div>
+    <div class="eignungpaar">
+      <div><h3>Main picture</h3>
+        <div class="vergleichspaar"><figure class="ja"><img src="img/eignung/haupt-ja.webp" alt="Mosaic of a dog’s head, the animal is recognizable at once" loading="lazy" width="640" height="480"><figcaption>One subject, filling the frame</figcaption></figure><figure class="nein"><img src="img/eignung/haupt-nein.webp" alt="Mosaic of a market stall, individual things cannot be made out" loading="lazy" width="640" height="480"><figcaption>Lots of small details</figcaption></figure></div>
+        <ul><li class="ja">A face, a couple, a pet or a car, taken up close</li><li class="ja">Clear colors, good light, calm background</li><li class="nein">Groups with small faces, dark or flat pictures</li></ul></div>
+      <div><h3>Photos</h3>
+        <div class="vergleichspaar"><figure class="ja"><img src="img/eignung/fotos-ja.webp" alt="Detail of a mosaic made from many different photos" loading="lazy" width="640" height="480"><figcaption>Many different photos</figcaption></figure><figure class="nein"><img src="img/eignung/fotos-nein.webp" alt="Detail of a mosaic in which a few photos keep repeating" loading="lazy" width="640" height="480"><figcaption>Few photos, repeated often</figcaption></figure></div>
+        <ul><li class="ja">100 photos or more, a mix of light, dark and colorful</li><li class="ja">People, animals, trips, parties, food, plus sky, meadow and beach</li><li class="nein">Burst shots, screenshots and pictures with a lot of text</li></ul></div>
+    </div>
+  </section>
+
   <section class="fragen" id="fragen">
     <h2>Frequently asked questions</h2>
     <div class="fragenliste">
-    <details><summary>How many photos do I need?</summary><p>At least 30. From 100 on it gets varied, up to 1,000 are possible. With fewer photos, each one repeats more often. A mix of bright, dark and colorful pictures works best.</p></details>
+    <details><summary>How many photos do I need?</summary><p>At least 30. From 100 on it gets varied, up to 1,000 are possible. With fewer photos, they repeat more often.</p></details>
     <details><summary>Are my photos uploaded?</summary><p>No. The mosaic is computed in your browser, your pictures do not leave your device. Only when you order the original is the finished mosaic transmitted. More in the <a href="#datenschutz">privacy notice</a>.</p></details>
     <details><summary>Why is there a dart in my mosaic?</summary><p>It protects your draft from being copied. Your mosaic is not drawn at all beneath the dart and its sign, so not even an AI can uncover it. The original file you get after paying has no dart. It is complete and sharp.</p></details>
     <details><summary>How do I get the original?</summary><p>You design for free and order only when you like everything. After you pay with PayPal or credit card, the files and the invoice are sent to your e-mail address automatically.</p></details>
-    <details><summary>Which main picture works well?</summary><p>A clear subject with strong colors, ideally one face or two. Many small details get lost in the tiles. You can keep important areas as a real photo.</p></details>
     <details><summary>How large should the print be?</summary><p>With tiles of 2.5 cm you can see every photo well. About 770 tiles fit on 80 × 60 cm, about 1,730 on 120 × 90 cm. The more tiles, the clearer the big picture.</p></details>
     <details><summary>Which file does the print shop need?</summary><p>For poster and canvas the PNG with background, for shirts, clear acrylic glass and metal the transparent PNG. 300 dpi is the usual value. MosaicTopic does not sell prints, you choose the print shop yourself.</p></details>
     <details><summary>What was made with AI?</summary><p>The rooms, the people and all sample photos. Your mosaic is pure calculation, without AI. Everything else is in the <a href="#ki">AI notes</a>.</p></details>
@@ -134,7 +145,7 @@
       <section class="schritt" data-s="haupt">
         <h2 class="hauptkopf"><button type="button" id="k-haupt" aria-expanded="false" aria-controls="l-haupt"><i class="zahl" aria-hidden="true"></i><span><b>Main picture</b><small data-wert="haupt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
         <div class="hauptleib" id="l-haupt" role="region" aria-labelledby="k-haupt" hidden>
-        <div class="hauptfeld" id="hauptfeld"><canvas id="hauptmini" width="220" height="165" aria-hidden="true"></canvas><div><label class="knopf datei"><span id="hauptknopftext">Choose main picture</span><input type="file" id="hauptdatei" accept="image/*,.heic,.heif"></label><p class="klein" data-wenn="haupt=nein">This picture will be built from your photos. Shown here is a sample.</p><p class="rechtezeile">Only use images you are allowed to use.</p><p class="meldung" id="hauptmeldung" role="status"></p></div></div>
+        <div class="hauptfeld" id="hauptfeld"><canvas id="hauptmini" width="220" height="165" aria-hidden="true"></canvas><div><label class="knopf datei"><span id="hauptknopftext">Choose main picture</span><input type="file" id="hauptdatei" accept="image/*,.heic,.heif"></label><p class="klein" data-wenn="haupt=nein">This picture will be built from your photos. Shown here is a sample.</p><p class="rechtezeile">Only use images you are allowed to use.</p><p class="meldung" id="hauptmeldung" role="status"></p><p class="tippzeile"><button type="button" class="linkknopf" data-tipps>Which pictures work best?</button></p></div></div>
         <details class="unter" data-u="ausschnitt"><summary><b>Crop</b><span class="wert" data-wert="ausschnitt"></span></summary><div class="unterleib">
 <label class="regler"><span>Zoom in</span><input type="range" min="1" max="4" step="0.02" data-k="hz"></label><label class="regler"><span>Left, right</span><input type="range" min="0" max="1" step="0.01" data-k="hx"></label><label class="regler"><span>Up, down</span><input type="range" min="0" max="1" step="0.01" data-k="hy"></label><div class="zeile"><button type="button" class="knopf rand klein" id="hdrehen">Rotate</button><button type="button" class="knopf rand klein" id="hspiegeln">Mirror</button></div>
         </div></details>
@@ -143,7 +154,7 @@
         </div></details>
         <details class="unter" data-u="aussenform"><summary><b>Outer shape</b><span class="wert" data-wert="aussenform"></span></summary><div class="unterleib">
 <div class="kachelwahl aussenwahl" id="aussenwahl" role="group" aria-label="Outer shape"></div>
-<label class="feld" id="wortfeld" data-wenn="aussen=wort"><span>Your number or word</span><input type="text" maxlength="12" data-k="wort" placeholder="50"></label>
+<label class="feld" id="wortfeld" data-wenn="aussen=wort"><span>Your number or word</span><input type="text" maxlength="12" data-k="wort" placeholder="50"></label><p class="meldung fehler" id="wortsperre" hidden>This phrase is blocked and will not be drawn.</p>
 <div data-wenn="aussen=rund|kreis|oval|herz|wabe|stern|blume|haus|wort"><div class="segment zwei" role="radiogroup" aria-label="Edge of the shape"><label><input type="radio" name="kante" data-k="kante" value="genau"><span>Clean cut</span></label><label><input type="radio" name="kante" data-k="kante" value="kachel"><span>Whole tiles</span></label></div></div>
         </div></details>
         <details class="unter" data-u="klarteil"><summary><b>Clear area</b><span class="wert" data-wert="klarteil"></span></summary><div class="unterleib">
@@ -152,7 +163,7 @@
 <div data-wenn="klarda=true"><label class="regler"><span>Size</span><input type="range" min="8" max="60" step="1" data-k="kr"><output data-o="kr"> %</output></label><label class="regler"><span>Left, right</span><input type="range" min="0" max="1" step="0.01" data-k="kx"></label><label class="regler"><span>Up, down</span><input type="range" min="0" max="1" step="0.01" data-k="ky"></label><label class="regler"><span>Soft edge</span><input type="range" min="0" max="90" step="2" data-k="kw"><output data-o="kw"> %</output></label></div>
         </div></details>
         <details class="unter" data-u="textteil"><summary><b>Text in the picture</b><span class="wert" data-wert="textteil"></span></summary><div class="unterleib">
-<label class="feld"><span>Name, date or dedication</span><input type="text" maxlength="60" data-k="text" placeholder="For example: For Grandma, 2026"></label>
+<label class="feld"><span>Name, date or dedication</span><input type="text" maxlength="60" data-k="text" placeholder="For example: For Grandma, 2026"></label><p class="meldung fehler" id="textsperre" hidden>This phrase is blocked and will not be drawn.</p>
 <div data-wenn="textda=ja"><div class="segment zwei" role="radiogroup" aria-label="Font"><label><input type="radio" name="ts" data-k="ts" value="dela"><span>Bold</span></label><label><input type="radio" name="ts" data-k="ts" value="figtree"><span>Plain</span></label></div><div class="segment drei" role="radiogroup" aria-label="Position of the text"><label><input type="radio" name="tp" data-k="tp" value="oben"><span>Top</span></label><label><input type="radio" name="tp" data-k="tp" value="mitte"><span>Center</span></label><label><input type="radio" name="tp" data-k="tp" value="unten"><span>Bottom</span></label></div><label class="regler"><span>Size</span><input type="range" min="3" max="30" step="0.5" data-k="tg"><output data-o="tg"> %</output></label><div class="farbzeile" data-farbe="tc"><span>Color</span></div><div class="segment drei" role="radiogroup" aria-label="Backing"><label><input type="radio" name="tk" data-k="tk" value="auto"><span>With outline</span></label><label><input type="radio" name="tk" data-k="tk" value="balken"><span>On a bar</span></label><label><input type="radio" name="tk" data-k="tk" value="ohne"><span>None</span></label></div></div>
         </div></details>
         </div>
@@ -236,7 +247,7 @@
     <aside class="namenspalte" id="fotoplatz2" aria-label="Your photos"><div class="namenbox fotobox" id="fotobox">
       <div class="namenboxkopf"><h2 id="t-fotos" tabindex="-1">Photos</h2><span id="fotozahl2"></span></div>
       <div class="fotoknoepfe"><label class="knopf datei">Add photos<input type="file" id="fotodateien" accept="image/*,.heic,.heif" multiple></label><label class="knopf rand datei" id="ordnerknopf">Whole folder<input type="file" id="fotoordner" webkitdirectory multiple></label></div>
-      <p class="fotozeilenstand" id="fotozahl" role="status"></p><progress id="fotofortschritt" max="1" value="0" hidden></progress><p class="meldung" id="fotomeldung" role="status"></p>
+      <p class="fotozeilenstand" id="fotozahl" role="status"></p><p class="tippzeile"><button type="button" class="linkknopf" data-tipps>Which pictures work best?</button></p><progress id="fotofortschritt" max="1" value="0" hidden></progress><p class="meldung" id="fotomeldung" role="status"></p>
       <p class="doppelt" id="doppelt" hidden><span></span> <button type="button" class="linkknopf">Remove duplicates</button></p>
       <div class="fotoleer" id="fotoleer"><svg viewBox="0 0 120 84" aria-hidden="true"><g><rect x="8" y="16" width="44" height="34" transform="rotate(-8 30 33)"/><rect x="62" y="10" width="44" height="34" transform="rotate(7 84 27)"/><rect x="36" y="40" width="46" height="36" transform="rotate(-2 59 58)"/></g><path d="M59 48v20M49 58h20"/></svg><p>Drag many photos here or tap the button. They stay on your device.</p></div>
       <ul class="fotoliste" id="fotoliste" hidden></ul>
@@ -265,6 +276,10 @@
   <div class="akopf"><h2 id="at" tabindex="-1">Guide</h2><button type="button" class="knopf klein" id="anleitungzu">Close</button></div>
   <div class="ainhalt"><ol class="bilderfolge" data-bilder></ol></div>
 </dialog>
+<dialog id="tipps" class="anleitung" aria-labelledby="tt">
+  <div class="akopf"><h2 id="tt" tabindex="-1">Which pictures work best?</h2><button type="button" class="knopf klein" id="tippszu">Close</button></div>
+  <div class="ainhalt eignung" id="tippinhalt"></div>
+</dialog>
 <dialog id="rechte" class="rechte" aria-labelledby="rt">
   <form method="dialog" id="rechteform" novalidate>
     <h2 id="rt" tabindex="-1">May you use these pictures?</h2>
@@ -291,7 +306,7 @@
   <h2>1. Who is behind this</h2><p>MosaicTopic is an offer by Max Kober. Address and e-mail are in the <a href="#impressum">legal notice</a>. These terms apply when you design a mosaic with MosaicTopic. You confirm them with a checkmark before ordering or saving. Designing and the draft with the dart are free. The original without the dart costs money. The terms of sale, which you see before paying, also apply to it.</p>
   <h2>2. What MosaicTopic does</h2><p>MosaicTopic is a tool that runs in your browser. While you design, your pictures stay on your device. I do not get to see them and therefore cannot check them. Only when you order an original is the finished mosaic transmitted to the order server so that it can create the files. I do not sell prints.</p>
   <h2>3. What you are responsible for</h2><p>You decide which pictures and texts you use and what you do with the finished mosaic. Only use content for which you have the necessary rights or whose use the law permits. Pay special attention to:</p>
-  <ul><li>photos in which other people can be recognized, especially children</li><li>photos taken by someone else</li><li>Logos, brands and club crests</li><li>pictures from films, series, games and comics, artworks, book and album covers</li></ul>
+  <ul><li>photos in which other people can be recognized, especially children</li><li>photos taken by someone else</li><li>Logos, brands and club crests</li><li>pictures from films, series, games and comics, artworks, book and album covers</li><li>banned symbols and slogans, the site blocks well-known ones</li></ul>
   <p>You may not use MosaicTopic to process content that breaks the law or degrades other people.</p>
   <h2>4. Printing privately, selling, showing</h2><p>Single prints for your private use may be allowed even with protected content. If you want to sell a mosaic, advertise with it or show it in public, you usually need the permission of the rights holders and of the people shown. Clarify this beforehand. A print shop may refuse an order.</p>
   <h2>5. What is protected about MosaicTopic</h2><p>The name, logo, texts, design, program code and film of this site belong to Max Kober unless they are under the licenses of others. You may have your finished mosaic printed, give it away and show it. Item 4 applies here too.</p>
@@ -340,23 +355,26 @@
   <h2>Remembering a draft</h2><p>Your settings are kept only while the browser tab is open. They are in the session storage of your browser. If you want to find them again later, tick the box. Pictures are not included, you choose them again.</p><p><label class="haken"><input type="checkbox" data-merken><span>Remember settings on this device</span></label></p><p><button type="button" class="knopf rand" id="entwurfloeschen">Delete draft now</button> <span id="geloescht" role="status"></span></p><p>So that the page also starts offline, the browser stores its files. They contain no information about you.</p>
   <h2>Opening the page</h2><p>The page is hosted on GitHub Pages, a service of GitHub Inc., USA. When you open it, GitHub processes your IP address to deliver the page and keep the service secure. The legal basis is Article 6 (1) (f) GDPR, the legitimate interest in providing the page securely and reliably. Data may be transferred to the USA. According to its own statement GitHub is certified under the EU-US Data Privacy Framework. Details are in the <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
   <h2>No statistics</h2><p>The page does not count visits and does not include any third-party services. All fonts are loaded from the page itself.</p>
+  <h2>If you write to me</h2><p>If you e-mail me, I use your address and your message only to reply. The legal basis is Article 6(1)(b) or (f) GDPR. The mailbox is hosted by WEB.DE, a service of 1&1 Mail & Media GmbH in Germany. Once everything is settled, I delete the message unless I have to keep it.</p>
   <h2>Your rights</h2><p>You have the right to information, correction, deletion, restriction of processing and objection, and the right to complain to a data protection authority. In Rhineland-Palatinate this is the State Commissioner for Data Protection and Freedom of Information.</p>
+  <h2>Your right to object</h2><p><b>If I process data on the basis of a legitimate interest, you can object at any time on grounds relating to your particular situation. An e-mail to mkober2008@web.de is enough.</b></p>
 </div>
 </main>
 
 <footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Rooms, people and sample photos are made with AI.</a></p><nav aria-label="Legal"><button type="button" class="linkknopf" id="filmnochmal">Watch the intro</button><a href="#nutzungsbedingungen">Terms of use</a><a href="#ki">AI notes</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav></footer>
 
-<script src="js/mosaik.js?v=1"></script>
-<script src="js/export.js?v=1"></script>
-<script src="js/scene.js?v=1"></script>
-<script src="js/farben.js?v=1"></script>
-<script src="js/grund.js?v=1"></script>
-<script src="js/buehne.js?v=1"></script>
-<script src="js/pfeil.js?v=1"></script>
-<script src="js/schutz.js?v=1"></script>
-<script src="js/beispiele.js?v=1"></script>
-<script src="js/kasse.js?v=1" data-server="" data-shop="mosaik"></script>
-<script src="js/en.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/mosaik.js?v=2"></script>
+<script src="js/export.js?v=2"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/farben.js?v=2"></script>
+<script src="js/grund.js?v=2"></script>
+<script src="js/buehne.js?v=2"></script>
+<script src="js/pfeil.js?v=2"></script>
+<script src="js/schutz.js?v=2"></script>
+<script src="js/beispiele.js?v=2"></script>
+<script src="js/kasse.js?v=2" data-server="" data-shop="mosaik"></script>
+<script src="js/sperre.js?v=2"></script>
+<script src="js/en.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
