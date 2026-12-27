@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PixYourFrame: Fotomosaik aus Deinen Bildern</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Lade ein Hauptbild und viele Fotos hoch. PixYourFrame setzt sie im Browser zu einem Mosaik zusammen, druckfertig für Leinwand, Poster, Acrylglas, Metall und Shirt. Ohne Anmeldung, Deine Bilder bleiben auf Deinem Gerät.">
+<meta name="claude:search" content="Fotomosaik-Generator im Browser: ein Hauptbild aus vielen eigenen Fotos, als PNG oder SVG für Poster, Leinwand und Shirt">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:title" content="PixYourFrame">
+<meta property="og:description" content="Von Weitem EIN Bild. Von Nahem DEIN Leben. Ein Mosaik aus Deinen Fotos.">
+<meta property="og:image" content="img/band/herz.jpg">
+<meta name="robots" content="index,follow,noai,noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://nameyourframe.github.io/.well-known/tdm-policy.json">
+<meta name="copyright" content="Max Kober">
+<link rel="canonical" href="https://nameyourframe.github.io/pixyourframe/">
+<link rel="alternate" hreflang="de" href="https://nameyourframe.github.io/pixyourframe/">
+<link rel="alternate" hreflang="en" href="https://nameyourframe.github.io/pixyourframe/en.html">
+<link rel="alternate" hreflang="x-default" href="https://nameyourframe.github.io/pixyourframe/en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<script>(function(){var d=document.documentElement,q=location.search;if(/[?&]handy/.test(q)&&window.top!==window)d.classList.add('handy');if(/[?&]direkt/.test(q)){history.replaceState(null,'',location.pathname+q.replace(/([?&])direkt&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if((!location.hash||location.hash==='#start')&&location.protocol!=='file:'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mit-film')})()</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/dela-gothic-one-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/studio.css?v=1">
+</head>
+<body>
+<div id="startfilm"></div>
+<script src="js/startfilm.js?v=1"></script>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="hinweis-datei" id="dateihinweis" hidden>Du hast die Seite direkt als Datei geöffnet. Der Generator läuft nur über eine Internetadresse, zum Beispiel über GitHub Pages. Wie das geht, steht in der Datei README.md.</div>
+
+<header class="kopf">
+  <a class="marke" href="#start" aria-label="PixYourFrame, zur Startseite"><img src="img/biene.svg" alt="" width="60" height="44"><span class="schnitt" style="--c:54.1%" data-t="PixYourFrame" aria-hidden="true"></span></a>
+  <nav class="menue" aria-label="Hauptmenü"><span class="sprache" role="group" aria-label="Sprache"><a href="./" hreflang="de" lang="de" data-sprache="de" aria-current="true" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1b1a1f" d="M0 0h60v14H0z"/><path fill="#8d8981" d="M0 13.3h60v13.4H0z"/><path fill="#ffcf1a" d="M0 26.7h60V40H0z"/></svg></a><a href="en.html" hreflang="en" lang="en" data-sprache="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#1b1a1f" d="M0 0h60v40H0z"/><path stroke="#ffcf1a" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#8d8981" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#ffcf1a" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#5e5b57" stroke-width="7" d="M30 0v40M0 20h60"/></svg></a></span><a href="#start" class="nurstudio">Startseite</a><a href="#fragen" class="nurstart">Fragen</a><a class="knopf klein geraet" href="handy.html" id="handyansicht" title="So sieht die Seite auf dem Smartphone aus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v13h10V4zm5 14.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Handy-Ansicht</a><button type="button" class="knopf klein" data-anleitung><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Anleitung</button></nav>
+</header>
+<main id="inhalt">
+<!-- ================= Startseite ================= -->
+<div id="ansicht-start" class="ansicht">
+  <section class="auftakt">
+    <h1><span class="satz">Von Weitem <b>EIN</b> Bild</span><span class="satz">Von Nahem <b>DEIN</b> Leben</span></h1>
+    <p class="unterzeile">Aus vielen Fotos wird ein großes Bild. Fertig zum Drucken für Wand und Shirt.</p>
+    <div class="vbox"><div class="vergleich" id="fotovergleich" style="--c:.6;--r:.47"><div class="vhund"><div class="vinnen"><img src="img/vergleich/foto.webp" width="1080" height="814" alt="Foto einer lachenden Frau"><div class="vnamen"><img src="img/vergleich/mosaik.webp" width="1080" height="814" alt="Dasselbe Bild als Mosaik aus vielen kleinen Fotos"></div><i class="vlinie" aria-hidden="true"></i><svg class="vhand" viewBox="-64 -8 162 152" aria-hidden="true"><path d="M-13,12a13,13 0 0 1 26,0V58V50a11.5,11.5 0 0 1 23,0V60a11.5,11.5 0 0 1 23,0V70a10.5,10.5 0 0 1 21,0V104c0,32 -19,50 -50,50h-14c-19,0 -30,-9 -40,-23L-49,93c-7,-10 8,-22 18,-13l18,16Z" transform="translate(0,-14)"/></svg></div></div><div class="vzimmer"><div class="vinnen"><img class="vdunkel" src="img/vergleich/raum.webp" width="1400" height="926" alt="Wohnzimmer, zunächst dunkel"><div class="vhell"><img src="img/vergleich/raum.webp" width="1400" height="926" alt=""><img class="vlein" src="img/vergleich/leinwand.webp" width="904" height="711" alt="Das Mosaik als Leinwand an der Wohnzimmerwand"></div><i class="vlicht" aria-hidden="true"></i></div><span class="vtext wand">An Deiner Wand</span></div><i class="vkante" aria-hidden="true"></i><span class="vtext links">Dein Mosaik</span><span class="vtext rechts">Dein Hauptbild</span><span class="vki"><b>KI</b>Fotos und Raum mit KI erzeugt</span><input type="range" min="0" max="100" value="60" aria-label="Vom Foto zum Mosaik und zur Leinwand schieben"></div><p class="vhinweis"><i aria-hidden="true"></i>Berühr das Bild und schieb den Finger von links nach rechts.</p></div>
+    <p class="los"><a class="knopf riesig" href="#studio">Starte mit dem eigenen Fotomosaik</a></p>
+  </section>
+
+  <section class="laufband" aria-label="Beispiele für fertige Drucke">
+    <div class="bandkopf"><h2>Oder tipp auf ein Beispiel</h2><a class="bandki" href="#ki"><b>KI</b>Räume, Personen und Fotos sind mit KI erzeugt</a><button type="button" class="knopf klein gelb" id="bandstopp" aria-pressed="false">Anhalten</button></div>
+    <div class="bandspur" id="bandspur" tabindex="0"></div>
+  </section>
+
+  <section class="fragen" id="fragen">
+    <h2>Häufige Fragen</h2>
+    <div class="fragenliste">
+    <details><summary>Wie viele Fotos brauche ich?</summary><p>Mindestens 30. Ab 100 wird es abwechslungsreich, bis zu 1.000 sind möglich. Hast Du weniger, wiederholen sich die Fotos öfter. Gut ist eine Mischung aus hellen, dunklen und bunten Bildern.</p></details>
+    <details><summary>Werden meine Fotos hochgeladen?</summary><p>Nein. Das Mosaik wird in Deinem Browser berechnet, Deine Bilder verlassen Dein Gerät nicht. Erst wenn Du das Original bestellst, wird das fertige Mosaik übertragen. Mehr steht im <a href="#datenschutz">Datenschutz</a>.</p></details>
+    <details><summary>Warum steckt ein Dartpfeil in meinem Mosaik?</summary><p>Er schützt Deinen Entwurf vor dem Kopieren. Unter Pfeil und Schild wird Dein Mosaik gar nicht erst gezeichnet, auch eine KI kann es dort nicht freilegen. In der Originaldatei, die Du nach dem Bezahlen bekommst, gibt es keinen Dartpfeil. Sie ist vollständig und scharf.</p></details>
+    <details><summary>Wie bekomme ich das Original?</summary><p>Du gestaltest kostenlos und bestellst erst, wenn Dir alles gefällt. Nach der Zahlung mit PayPal oder Kreditkarte kommen die Dateien und die Rechnung automatisch an Deine E-Mail-Adresse.</p></details>
+    <details><summary>Welches Hauptbild eignet sich?</summary><p>Ein klares Motiv mit kräftigen Farben, am besten ein Gesicht oder zwei. Viele kleine Einzelheiten gehen in den Kacheln verloren. Wichtige Stellen kannst Du als echtes Foto stehen lassen.</p></details>
+    <details><summary>Wie groß sollte der Druck sein?</summary><p>Mit Kacheln von 2,5 cm erkennst Du jedes Foto gut. Auf 80 × 60 cm passen dann rund 770 Plätze, auf 120 × 90 cm etwa 1.730. Je mehr Plätze, desto deutlicher wird das große Bild.</p></details>
+    <details><summary>Welche Datei braucht die Druckerei?</summary><p>Für Poster und Leinwand das PNG mit Hintergrund, für Shirts, durchsichtiges Acrylglas und Metall das transparente PNG. 300 dpi sind der übliche Wert. PixYourFrame verkauft keine Drucke, die Druckerei suchst Du selbst aus.</p></details>
+    <details><summary>Was ist mit KI entstanden?</summary><p>Die Räume, die Personen und alle Beispielfotos. Dein Mosaik ist reine Rechnung, ohne KI. Alles Weitere steht in den <a href="#ki">KI-Hinweisen</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="schluss"><h2>Welche Erinnerungen gehören an Deine Wand?</h2><a class="knopf gelb riesig" href="#studio">Starte mit dem eigenen Fotomosaik</a></section>
+</div>
+
+<!-- ================= Studio ================= -->
+<div id="ansicht-studio" class="ansicht" hidden>
+  <h1 class="sr">Fotomosaik gestalten</h1>
+  <div class="studio" id="studio">
+    <div class="arbeit">
+    <div class="eingaben" id="eingaben">
+
+      <section class="schritt" data-s="produkt">
+        <h2 class="hauptkopf"><button type="button" id="k-produkt" aria-expanded="false" aria-controls="l-produkt"><i class="zahl" aria-hidden="true"></i><span><b>Produkt</b><small data-wert="produkt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="l-produkt" role="region" aria-labelledby="k-produkt" hidden>
+        <details class="unter" data-u="produktart"><summary><b>Produkt</b><span class="wert" data-wert="produktart"></span></summary><div class="unterleib">
+<div class="produktwahl" id="produktwahl" role="group" aria-label="Produkte"></div>
+        </div></details>
+        <details class="unter" data-u="format" data-wenn="art=wand"><summary><b>Format</b><span class="wert" data-wert="format"></span></summary><div class="unterleib">
+<div class="formatzeile"><select id="formatwahl" class="formatfeld"></select><div class="segment zwei lage" id="lage" role="radiogroup" aria-label="Lage"><label><input type="radio" name="lage" value="hoch"><span>Hochformat</span></label><label><input type="radio" name="lage" value="quer"><span>Querformat</span></label></div></div>
+<div class="masse" id="eigenmass" hidden><label class="feld"><span>Breite in cm</span><input type="number" inputmode="decimal" min="10" max="200" step="0.1" data-k="wcm" data-t="n"></label><span class="mal" aria-hidden="true">×</span><label class="feld"><span>Höhe in cm</span><input type="number" inputmode="decimal" min="10" max="200" step="0.1" data-k="hcm" data-t="n"></label></div>
+<p class="tipp" id="drehtipp" hidden></p>
+<label class="regler"><span>Rand um das Mosaik</span><input type="range" min="0" max="25" step="1" data-k="margin"><output data-o="margin"> %</output></label>
+        </div></details>
+        <details class="unter" data-u="stoff" data-wenn="art=kleidung"><summary><b>Stofffarbe</b><span class="wert" data-wert="stoff"></span></summary><div class="unterleib">
+<div class="stoffe" id="stoffe" role="radiogroup" aria-label="Stofffarbe"></div>
+        </div></details>
+        <details class="unter" data-u="groesse" data-wenn="art=kleidung" id="groessenteil"><summary><b>Größe</b><span class="wert" data-wert="groesse"></span></summary><div class="unterleib">
+<div class="segment sieben" id="groessen" role="radiogroup" aria-label="Kleidergröße"></div><p class="klein" id="massegroesse"></p>
+<div id="groessenplatz"></div>
+        </div></details>
+        <details class="unter" data-u="person" data-wenn="art=kleidung"><summary><b>Person</b><span class="wert" data-wert="person"></span></summary><div class="unterleib">
+<div class="person">
+              <div><h3 id="pg">Geschlecht</h3><div class="bildwahl zwei" id="wahlwho" role="radiogroup" aria-labelledby="pg"></div></div>
+              <div><h3 id="pk">Körpergröße</h3><div class="bildwahl drei" id="wahlheight" role="radiogroup" aria-labelledby="pk"></div></div>
+              <div><h3 id="pf">Figur</h3><div class="bildwahl drei" id="wahlbuild" role="radiogroup" aria-labelledby="pf"></div></div>
+            </div>
+        </div></details>
+        <details class="unter" data-u="druck" data-wenn="art=kleidung"><summary><b>Druckbreite und Lage</b><span class="wert" data-wert="druck"></span></summary><div class="unterleib">
+<div><div class="segment drei" role="radiogroup" aria-label="Format des Mosaiks"><label><input type="radio" name="verh" data-k="verh" value="hoch"><span>Hoch</span></label><label><input type="radio" name="verh" data-k="verh" value="quadrat"><span>Quadrat</span></label><label><input type="radio" name="verh" data-k="verh" value="quer"><span>Quer</span></label></div><label class="regler gross"><span>Druckbreite</span><input type="range" min="5" max="45" step="0.5" data-k="printW"><output data-o="printW"> cm</output></label><p class="klein" id="drucktipp"></p></div>
+<div class="lagen" id="lagen" role="group" aria-label="Lage"></div>
+<div class="spalten"><label class="regler"><span>Höher oder tiefer</span><input type="range" min="-20" max="30" step="0.5" data-k="posY" id="posY"><output id="posYtext"></output></label><label class="regler"><span>Nach links oder rechts</span><input type="range" min="-20" max="20" step="0.5" data-k="posX" id="posX"><output id="posXtext"></output></label></div>
+        </div></details>
+        <details class="unter" data-u="hintergrund"><summary><b><span id="hgtitel">Hintergrund</span></b><span class="wert" data-wert="hintergrund"></span></summary><div class="unterleib">
+<div id="hintergrund">
+            
+            <div class="segment fuenf" id="hgart" role="radiogroup" aria-label="Hintergrund"><label class="hgohne"><input type="radio" name="out" data-k="out" value="ohne"><span>Transparent</span></label><label><input type="radio" name="out" data-k="out" value="farbe"><span>Farbe</span></label><label><input type="radio" name="out" data-k="out" value="verlauf"><span>Verlauf</span></label><label><input type="radio" name="out" data-k="out" value="muster"><span>Muster</span></label><label><input type="radio" name="out" data-k="out" value="bild"><span>Bild</span></label></div>
+            <p class="hinweis" data-wenn="out=ohne" id="klartext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></p>
+            <div class="musterwahl" id="musterwahl" role="group" aria-label="Fertige Hintergründe" data-wenn="out=muster"></div>
+            <div data-wenn="out=bild"><label class="knopf datei">Eigenes Bild hochladen<input type="file" id="hintergrunddatei" accept="image/*"></label><p class="rechtezeile">Nimm nur Bilder, die Du verwenden darfst.</p><p class="meldung" id="hintergrundmeldung" role="status"></p>
+              <div class="nuraussen regler2" hidden><label class="regler"><span>Vergrößern</span><input type="range" min="1" max="4" step="0.05" data-k="oz"></label><label class="regler"><span>Links, rechts</span><input type="range" min="0" max="1" step="0.01" data-k="ox"></label><label class="regler"><span>Oben, unten</span><input type="range" min="0" max="1" step="0.01" data-k="oy"></label></div></div>
+            <div class="farbzeile" data-farbe="base" data-wenn="out=farbe|verlauf|muster"><span id="basename">Farbe</span></div>
+            <div class="farbzeile" data-farbe="base2" data-wenn="out=verlauf|muster"><span id="base2name">Zweite Farbe</span></div>
+            <div class="segment drei" data-wenn="out=verlauf" role="radiogroup" aria-label="Richtung des Verlaufs"><label><input type="radio" name="bw" data-k="bw" data-t="n" value="0"><span>Nach unten</span></label><label><input type="radio" name="bw" data-k="bw" data-t="n" value="45"><span>Schräg</span></label><label><input type="radio" name="bw" data-k="bw" data-t="n" value="90"><span>Zur Seite</span></label></div>
+            <div class="regler2" data-wenn="out=farbe|verlauf|muster|bild"><label class="regler"><span>Helligkeit</span><input type="range" min="-100" max="100" step="2" data-k="ob"><output data-o="ob"> %</output></label><label class="regler"><span id="okname">Kontrast</span><input type="range" min="-100" max="100" step="2" data-k="ok"><output data-o="ok"> %</output></label></div>
+            <div class="regler2" data-wenn="flaeche=true"><label class="regler"><span>Rand der Fläche</span><input type="range" min="0" max="40" step="1" data-k="oPad"><output data-o="oPad"> %</output></label><label class="regler"><span>Ecken abrunden</span><input type="range" min="0" max="50" step="1" data-k="oRund"><output data-o="oRund"> %</output></label></div>
+          </div>
+        </div></details>
+        <details class="unter" data-u="rahmen" data-wenn="product=poster"><summary><b>Bilderrahmen</b><span class="wert" data-wert="rahmen"></span></summary><div class="unterleib">
+<div class="segment vier"><label><input type="radio" name="frame" data-k="frame" value="schwarz"><span>Schwarz</span></label><label><input type="radio" name="frame" data-k="frame" value="weiss"><span>Weiß</span></label><label><input type="radio" name="frame" data-k="frame" value="eiche"><span>Eiche</span></label><label><input type="radio" name="frame" data-k="frame" value="ohne"><span>Ohne</span></label></div><p class="hinweis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Der Rahmen dient nur der Ansicht. Er wird nicht mitgedruckt.</span></p>
+        </div></details>
+        <details class="unter" data-u="raum" data-wenn="art=wand" id="raumteil"><summary><b>Raum</b><span class="wert" data-wert="raum"></span></summary><div class="unterleib">
+<div id="raumplatz"></div>
+        </div></details>
+        <p class="hinweis" data-wenn="art=kleidung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Shirt, Stofffarbe und Person zeigen nur, wie es aussehen wird. Gedruckt wird allein Dein Mosaik.</span></p>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="haupt">
+        <h2 class="hauptkopf"><button type="button" id="k-haupt" aria-expanded="false" aria-controls="l-haupt"><i class="zahl" aria-hidden="true"></i><span><b>Hauptbild</b><small data-wert="haupt"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="l-haupt" role="region" aria-labelledby="k-haupt" hidden>
+        <div class="hauptfeld" id="hauptfeld"><canvas id="hauptmini" width="220" height="165" aria-hidden="true"></canvas><div><label class="knopf datei"><span id="hauptknopftext">Hauptbild auswählen</span><input type="file" id="hauptdatei" accept="image/*,.heic,.heif"></label><p class="klein" data-wenn="haupt=nein">Dieses Bild soll aus Deinen Fotos entstehen. Hier siehst Du ein Beispiel.</p><p class="rechtezeile">Nimm nur Bilder, die Du verwenden darfst.</p><p class="meldung" id="hauptmeldung" role="status"></p></div></div>
+        <details class="unter" data-u="ausschnitt"><summary><b>Ausschnitt</b><span class="wert" data-wert="ausschnitt"></span></summary><div class="unterleib">
+<label class="regler"><span>Vergrößern</span><input type="range" min="1" max="4" step="0.02" data-k="hz"></label><label class="regler"><span>Links, rechts</span><input type="range" min="0" max="1" step="0.01" data-k="hx"></label><label class="regler"><span>Oben, unten</span><input type="range" min="0" max="1" step="0.01" data-k="hy"></label><div class="zeile"><button type="button" class="knopf rand klein" id="hdrehen">Drehen</button><button type="button" class="knopf rand klein" id="hspiegeln">Spiegeln</button></div>
+        </div></details>
+        <details class="unter" data-u="einstellung"><summary><b>Bild einstellen</b><span class="wert" data-wert="einstellung"></span></summary><div class="unterleib">
+<div class="segment vier" role="radiogroup" aria-label="Farbstil des Hauptbilds"><label><input type="radio" name="hl" data-k="hl" value="farbe"><span>Farbe</span></label><label><input type="radio" name="hl" data-k="hl" value="sepia"><span>Sepia</span></label><label><input type="radio" name="hl" data-k="hl" value="grau"><span>Schwarz-Weiß</span></label><label><input type="radio" name="hl" data-k="hl" value="gelb"><span>Gelb-Schwarz</span></label></div><label class="regler"><span>Helligkeit</span><input type="range" min="-60" max="60" step="1" data-k="hb"><output data-o="hb"> %</output></label><label class="regler"><span>Kontrast</span><input type="range" min="-60" max="60" step="1" data-k="hk"><output data-o="hk"> %</output></label><div data-wenn="hl=farbe"><label class="regler"><span>Sättigung</span><input type="range" min="-100" max="100" step="2" data-k="hs"><output data-o="hs"> %</output></label></div><div class="zeile"><button type="button" class="knopf rand klein" id="hzurueck">Zurücksetzen</button></div>
+        </div></details>
+        <details class="unter" data-u="aussenform"><summary><b>Außenform</b><span class="wert" data-wert="aussenform"></span></summary><div class="unterleib">
+<div class="kachelwahl aussenwahl" id="aussenwahl" role="group" aria-label="Außenform"></div>
+<label class="feld" id="wortfeld" data-wenn="aussen=wort"><span>Deine Zahl oder Dein Wort</span><input type="text" maxlength="12" data-k="wort" placeholder="50"></label>
+<div data-wenn="aussen=rund|kreis|oval|herz|wabe|stern|blume|haus|wort"><div class="segment zwei" role="radiogroup" aria-label="Kante der Form"><label><input type="radio" name="kante" data-k="kante" value="genau"><span>Glatt geschnitten</span></label><label><input type="radio" name="kante" data-k="kante" value="kachel"><span>Ganze Kacheln</span></label></div></div>
+        </div></details>
+        <details class="unter" data-u="klarteil"><summary><b>Klarer Bereich</b><span class="wert" data-wert="klarteil"></span></summary><div class="unterleib">
+<label class="haken"><input type="checkbox" data-k="klar"><span>Eine Stelle bleibt echtes Foto</span></label>
+<p class="klein">Zum Beispiel ein Gesicht, das von Nahem ganz scharf sein soll.</p>
+<div data-wenn="klarda=true"><label class="regler"><span>Größe</span><input type="range" min="8" max="60" step="1" data-k="kr"><output data-o="kr"> %</output></label><label class="regler"><span>Links, rechts</span><input type="range" min="0" max="1" step="0.01" data-k="kx"></label><label class="regler"><span>Oben, unten</span><input type="range" min="0" max="1" step="0.01" data-k="ky"></label><label class="regler"><span>Weicher Rand</span><input type="range" min="0" max="90" step="2" data-k="kw"><output data-o="kw"> %</output></label></div>
+        </div></details>
+        <details class="unter" data-u="textteil"><summary><b>Text im Bild</b><span class="wert" data-wert="textteil"></span></summary><div class="unterleib">
+<label class="feld"><span>Name, Datum oder Widmung</span><input type="text" maxlength="60" data-k="text" placeholder="Zum Beispiel: Für Oma, 2026"></label>
+<div data-wenn="textda=ja"><div class="segment zwei" role="radiogroup" aria-label="Schrift"><label><input type="radio" name="ts" data-k="ts" value="dela"><span>Kräftig</span></label><label><input type="radio" name="ts" data-k="ts" value="figtree"><span>Schlicht</span></label></div><div class="segment drei" role="radiogroup" aria-label="Lage des Textes"><label><input type="radio" name="tp" data-k="tp" value="oben"><span>Oben</span></label><label><input type="radio" name="tp" data-k="tp" value="mitte"><span>Mitte</span></label><label><input type="radio" name="tp" data-k="tp" value="unten"><span>Unten</span></label></div><label class="regler"><span>Schriftgröße</span><input type="range" min="3" max="30" step="0.5" data-k="tg"><output data-o="tg"> %</output></label><div class="farbzeile" data-farbe="tc"><span>Schriftfarbe</span></div><div class="segment drei" role="radiogroup" aria-label="Hinterlegung"><label><input type="radio" name="tk" data-k="tk" value="auto"><span>Mit Rand</span></label><label><input type="radio" name="tk" data-k="tk" value="balken"><span>Auf Balken</span></label><label><input type="radio" name="tk" data-k="tk" value="ohne"><span>Ohne</span></label></div></div>
+        </div></details>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="fotos">
+        <h2 class="hauptkopf"><button type="button" id="k-fotos" aria-expanded="false" aria-controls="l-fotos"><i class="zahl" aria-hidden="true"></i><span><b>Fotos</b><small data-wert="fotos"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="l-fotos" role="region" aria-labelledby="k-fotos" hidden>
+        <div id="fotoplatz1"></div>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="kacheln">
+        <h2 class="hauptkopf"><button type="button" id="k-kacheln" aria-expanded="false" aria-controls="l-kacheln"><i class="zahl" aria-hidden="true"></i><span><b>Kacheln</b><small data-wert="kacheln"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="l-kacheln" role="region" aria-labelledby="k-kacheln" hidden>
+        <details class="unter" data-u="kachelart"><summary><b>Kachelform</b><span class="wert" data-wert="kachelart"></span></summary><div class="unterleib">
+<div class="kachelwahl" id="kachelwahl" role="group" aria-label="Kachelform"></div>
+        </div></details>
+        <details class="unter" data-u="kachelgroesse"><summary><b>Kachelgröße</b><span class="wert" data-wert="kachelgroesse"></span></summary><div class="unterleib">
+<label class="regler"><span>Größe</span><input type="range" min="8" max="80" step="1" data-k="kachel"><output data-o="kachel"> cm</output></label><p class="klein" id="kacheltext" role="status"></p><p class="klein">Kleine Kacheln machen das große Bild deutlicher, große zeigen mehr von jedem Foto.</p>
+        </div></details>
+        <details class="unter" data-u="fugenteil"><summary><b>Fugen, Ecken und Rahmen</b><span class="wert" data-wert="fugenteil"></span></summary><div class="unterleib">
+<label class="regler"><span>Fuge</span><input type="range" min="0" max="6" step="0.2" data-k="fuge"><output data-o="fuge"> mm</output></label><div data-wenn="eckig=ja"><label class="regler"><span>Runde Ecken</span><input type="range" min="0" max="100" step="5" data-k="eck"><output data-o="eck"> %</output></label></div><label class="regler"><span>Weißer Rahmen je Foto</span><input type="range" min="0" max="5" step="0.2" data-k="rahmen"><output data-o="rahmen"> mm</output></label><div data-wenn="form=chaos"><label class="regler"><span>Schatten</span><input type="range" min="0" max="100" step="5" data-k="schatten"><output data-o="schatten"> %</output></label></div>
+        </div></details>
+        <details class="unter" data-u="verteilung"><summary><b>Verteilung</b><span class="wert" data-wert="verteilung"></span></summary><div class="unterleib">
+<label class="regler"><span>Abstand gleicher Fotos</span><input type="range" min="0" max="12" step="1" data-k="abstand"><output data-o="abstand"></output></label><label class="haken"><input type="checkbox" data-k="alleF"><span>Jedes Foto kommt mindestens einmal vor</span></label><label class="haken"><input type="checkbox" data-k="spiegeln"><span>Fotos dürfen gespiegelt werden</span></label><div class="zeile"><button type="button" class="knopf rand klein" id="neumischen">Neu mischen</button></div>
+        </div></details>
+        <p class="hinweis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Tipp im Mosaik auf ein Foto, um es auszutauschen.</span></p>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="farben">
+        <h2 class="hauptkopf"><button type="button" id="k-farben" aria-expanded="false" aria-controls="l-farben"><i class="zahl" aria-hidden="true"></i><span><b>Farben</b><small data-wert="farben"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="l-farben" role="region" aria-labelledby="k-farben" hidden>
+        <details class="unter" data-u="angleichung"><summary><b>Angleichung</b><span class="wert" data-wert="angleichung"></span></summary><div class="unterleib">
+<div class="segment drei" id="stilwahl" role="radiogroup" aria-label="Angleichung"><label><input type="radio" name="stil" value="natur"><span>Natürlich</span></label><label><input type="radio" name="stil" value="mitte"><span>Ausgewogen</span></label><label><input type="radio" name="stil" value="klar"><span>Deutlich</span></label></div><p class="klein">Natürlich lässt die Fotos fast unverändert. Deutlich gleicht sie stärker an das Hauptbild an.</p><label class="regler"><span>Farbe anpassen</span><input type="range" min="0" max="1" step="0.01" data-k="farbe"><output data-o="farbe"> %</output></label><label class="regler"><span>Hauptbild durchscheinen lassen</span><input type="range" min="0" max="0.7" step="0.01" data-k="durch"><output data-o="durch"> %</output></label>
+        </div></details>
+        <details class="unter" data-u="fotolook"><summary><b>Farbstil der Fotos</b><span class="wert" data-wert="fotolook"></span></summary><div class="unterleib">
+<div class="segment vier" role="radiogroup" aria-label="Farbstil der Fotos"><label><input type="radio" name="fl" data-k="fl" value="farbe"><span>Farbe</span></label><label><input type="radio" name="fl" data-k="fl" value="sepia"><span>Sepia</span></label><label><input type="radio" name="fl" data-k="fl" value="grau"><span>Schwarz-Weiß</span></label><label><input type="radio" name="fl" data-k="fl" value="gelb"><span>Gelb-Schwarz</span></label></div>
+        </div></details>
+        </div>
+      </section>
+
+      <section class="schritt" data-s="datei">
+        <h2 class="hauptkopf"><button type="button" id="k-datei" aria-expanded="false" aria-controls="l-datei"><i class="zahl" aria-hidden="true"></i><span><b>Druckdatei</b><small data-wert="datei"></small></span><i class="pfeil" aria-hidden="true"></i></button></h2>
+        <div class="hauptleib" id="l-datei" role="region" aria-labelledby="k-datei" hidden>
+        <h3 class="paketkopf">Das bekommst Du</h3>
+        <ul class="paket">
+          <li><b>PNG, transparent</b>Für Shirts, durchsichtiges Acrylglas und Metall</li>
+          <li id="paketbg"><b>PNG mit Hintergrund</b><span id="pngbgtext"></span></li>
+          <li><b>SVG</b>Beliebig groß, zum Weiterbearbeiten</li>
+          <li><b>Rechnung</b>Als PDF, automatisch in derselben Mail</li>
+        </ul>
+        <div class="hgfehlt" id="hgfehlt" role="status" hidden><p><b>Du hast noch keinen Hintergrund gewählt.</b><span id="hgfehlttext"></span></p><button type="button" class="knopf klein" id="hgwahl">Hintergrund wählen</button></div>
+        <div class="aufloesung">
+          <div><label class="feld"><span>Auflösung der PNG-Dateien</span><select id="dpiwahl"><option value="100">100 dpi, nur zum Ansehen</option><option value="150">150 dpi, sehr große Bilder</option><option value="200">200 dpi, große Wandbilder</option><option value="300">300 dpi, empfohlen</option><option value="400">400 dpi, besonders fein</option><option value="600">600 dpi, nur für kleine Formate</option><option value="eigen">Eigener Wert</option></select></label>
+          <label class="feld" id="dpieigen" hidden><span>Eigener Wert in dpi</span><input type="number" min="50" max="1200" step="10" data-k="dpi" data-t="n"></label></div>
+          <div class="ampel" id="ampel" role="status"></div>
+        </div>
+        <h3 class="paketkopf">So geht es weiter</h3>
+        <ol class="ablauf"><li><b>Bestellen</b>E-Mail und Anschrift eintragen</li><li><b>Bezahlen</b>Mit PayPal oder Kreditkarte</li><li><b>Fertig</b>Dateien und Rechnung kommen sofort per Mail</li></ol>
+        <p class="warnung" id="zuwenig" hidden></p>
+        <label class="haken zustimmung" id="agbzeile"><input type="checkbox" id="agbja"><span>Ich stimme den <a href="#nutzungsbedingungen" target="_blank" rel="noopener">Nutzungsbedingungen</a> zu. Für die Rechte an allen Bildern in meinem Mosaik bin ich selbst verantwortlich.</span></label>
+        <button type="button" class="knopf breit" id="speichern">Original bestellen</button>
+        <p class="klein" id="agbhinweis">Bestellen geht, sobald Du den Haken setzt.</p>
+        <button type="button" class="knopf rand breit" id="entwurf">Entwurf mit Dartpfeil speichern</button>
+        <button type="button" class="knopf rand breit" id="teilen" hidden>Bild der Szene teilen</button>
+        <p class="meldung" id="ladenmeldung" role="status"></p>
+        <details class="fach" data-wenn="art=wand"><summary>Für die Druckerei: Beschnitt</summary>
+          <label class="feld"><span>Beschnittzugabe je Seite</span><select data-k="bleed" data-t="n"><option value="0">Keine</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="5">5 mm</option></select></label>
+        </details>
+        <label class="haken"><input type="checkbox" data-merken><span>Einstellungen auf diesem Gerät merken</span></label>
+        </div>
+      </section>
+
+    </div>
+    <div class="fussleiste"><button type="button" class="knopf rand" id="menueknopf">Menü</button><button type="button" class="knopf" id="fertigknopf">Weiter</button></div>
+    </div>
+
+    <!-- Fotos, am Desktop immer sichtbar -->
+    <aside class="namenspalte" id="fotoplatz2" aria-label="Deine Fotos"><div class="namenbox fotobox" id="fotobox">
+      <div class="namenboxkopf"><h2 id="t-fotos" tabindex="-1">Fotos</h2><span id="fotozahl2"></span></div>
+      <div class="fotoknoepfe"><label class="knopf datei">Fotos hinzufügen<input type="file" id="fotodateien" accept="image/*,.heic,.heif" multiple></label><label class="knopf rand datei" id="ordnerknopf">Ganzer Ordner<input type="file" id="fotoordner" webkitdirectory multiple></label></div>
+      <p class="fotozeilenstand" id="fotozahl" role="status"></p><progress id="fotofortschritt" max="1" value="0" hidden></progress><p class="meldung" id="fotomeldung" role="status"></p>
+      <p class="doppelt" id="doppelt" hidden><span></span> <button type="button" class="linkknopf">Doppelte entfernen</button></p>
+      <div class="fotoleer" id="fotoleer"><svg viewBox="0 0 120 84" aria-hidden="true"><g><rect x="8" y="16" width="44" height="34" transform="rotate(-8 30 33)"/><rect x="62" y="10" width="44" height="34" transform="rotate(7 84 27)"/><rect x="36" y="40" width="46" height="36" transform="rotate(-2 59 58)"/></g><path d="M59 48v20M49 58h20"/></svg><p>Zieh viele Fotos hierher oder tipp auf den Knopf. Sie bleiben auf Deinem Gerät.</p></div>
+      <ul class="fotoliste" id="fotoliste" hidden></ul>
+      <div class="fotofuss"><label class="haken" id="auffuellen" hidden><input type="checkbox" data-k="auffuellen"><span>Bis 30 mit Beispielfotos auffüllen</span></label><button type="button" class="linkknopf" id="fotosleeren" hidden>Alle Fotos entfernen</button></div>
+    </div></aside>
+
+    <!-- Vorschau -->
+    <div class="buehne" id="buehne">
+      <div class="buehnenkopf">
+        <button type="button" id="vorschauknopf" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500l8 8 8-8"/></svg><span id="vorschautext">Vorschau anzeigen</span><canvas id="minibild" width="168" height="126" aria-hidden="true"></canvas></button>
+        <div class="segment zwei schmal" role="radiogroup" aria-label="Ansicht"><label><input type="radio" name="view" data-k="view" value="motiv"><span>Mosaik</span></label><label><input type="radio" name="view" data-k="view" value="szene"><span>Szene</span></label></div>
+        <div class="segment zwei schmal" role="radiogroup" aria-label="Seite" data-wenn="art=kleidung"><label><input type="radio" name="side" data-k="side" value="vorn"><span>Vorne</span></label><label><input type="radio" name="side" data-k="side" value="hinten"><span>Hinten</span></label></div>
+        <div class="werkzeug"><button type="button" class="ikon" id="zurueckschritt" aria-label="Rückgängig" title="Rückgängig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="ikon" id="vorschritt" aria-label="Wiederholen" title="Wiederholen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button></div>
+        <div class="zoom" role="group" aria-label="Zoom"><button type="button" class="ikon" id="zoomminus" aria-label="Kleiner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="zoomwert" id="zoomwert" title="Ganz zeigen">100 %</button><button type="button" class="ikon" id="zoomplus" aria-label="Größer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <button type="button" class="ikon" id="vollbild" aria-label="Vorschau groß zeigen" title="Vorschau groß zeigen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <div class="bildflaeche laedt" id="bildflaeche" tabindex="0" role="group" aria-label="Vorschau. Plus und Minus zoomen, Null zeigt alles."><canvas id="bild" role="img" aria-label="Vorschau Deines Mosaiks"></canvas><canvas id="pfeil" aria-hidden="true"></canvas><canvas id="griff" aria-hidden="true"></canvas><button type="button" class="knopf rand klein" id="wandmitte" hidden>In die Mitte</button><a class="kitag" id="kitag" href="#ki" target="_blank" rel="noopener" hidden><b>KI</b><span id="kitagtext">Szene mit KI erzeugt</span></a><div class="warten" id="warten" hidden><div class="wartemosaik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Fotos werden angeordnet …</p></div></div>
+      <p class="schutzzeile"><b>Entwurf</b><span>Der Dartpfeil ist nur im Entwurf, nie im Original nach dem Bezahlen.</span><span id="rechenstand" role="status"></span><button type="button" class="linkknopf" id="neumischen2">Neu mischen</button></p>
+      <p class="bildmeldung" id="bildunterschrift" role="status"></p>
+      <div class="szenenwahl" id="szenenwahl"><p class="blattkopf"><b id="blatttitel">Szene</b><span id="blattzahl" role="status"></span></p><button type="button" class="blatt" id="blattzurueck" aria-label="Vorherige zwei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3L7 12l9 9"/></svg></button><button type="button" class="blatt" id="blattvor" aria-label="Nächste zwei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><div class="raumwahl" id="raumwahl" role="radiogroup" aria-label="Raum" data-wenn="art=wand"></div><div class="groessenreihe" id="vergleich" role="group" aria-label="Kleidergrößen im Vergleich" data-wenn="art=kleidung"></div></div>
+    </div>
+  </div>
+  <div class="karte" id="karte" role="dialog" aria-labelledby="kartentitel" hidden><div class="kartenkopf"><h3 id="kartentitel" tabindex="-1"></h3><button type="button" class="weg" id="kartezu" aria-label="Schließen"></button></div><div id="karteninhalt"></div></div>
+</div>
+<dialog id="anleitung" class="anleitung" aria-labelledby="at">
+  <div class="akopf"><h2 id="at" tabindex="-1">Anleitung</h2><button type="button" class="knopf klein" id="anleitungzu">Schließen</button></div>
+  <div class="ainhalt"><ol class="bilderfolge" data-bilder></ol></div>
+</dialog>
+<dialog id="rechte" class="rechte" aria-labelledby="rt">
+  <form method="dialog" id="rechteform" novalidate>
+    <h2 id="rt" tabindex="-1">Darfst Du die Bilder verwenden?</h2>
+    <p>Die Bilder bleiben auf Deinem Gerät. Für die Rechte daran bist Du verantwortlich.</p>
+    <ul>
+      <li><b>Eigene Fotos</b> kannst Du nehmen. Sind andere Menschen darauf zu erkennen, frag sie vorher.</li>
+      <li><b>Fremde Fotos, Logos, Filmfiguren und Kunstwerke</b> brauchen eine Erlaubnis, wenn das Gesetz die Nutzung nicht zulässt. Einzelne private Ausdrucke sind oft zulässig.</li>
+      <li><b>Verkaufen, werben oder öffentlich zeigen</b> geht bei geschützten Inhalten in der Regel nur mit Erlaubnis.</li>
+    </ul>
+    <label class="haken" id="rechtehaken"><input type="checkbox" id="rechteja" aria-describedby="rechtefehler"><span>Ich bestätige, dass ich alle Bilder verwenden darf, die ich hier auswähle, und erkenne die <a href="#nutzungsbedingungen" target="_blank" rel="noopener">Nutzungsbedingungen</a> an.</span></label>
+    <p class="meldung fehler" id="rechtefehler" role="alert"></p>
+    <div class="rechteknoepfe"><button type="button" class="knopf rand" id="rechtenein">Abbrechen</button><button type="submit" class="knopf" id="rechteweiter">Bild auswählen</button></div>
+  </form>
+</dialog><!-- ================= Rechtliches ================= -->
+<div id="ansicht-impressum" class="ansicht text" hidden>
+  <h1>Impressum</h1>
+  <h2>Angaben zum Anbieter</h2><p>Max Kober<br>Hintere Buchwiese 7<br>57586 Weitefeld</p>
+  <h2>Kontakt</h2><p>E-Mail: <a href="mailto:mkober2008@web.de">mkober2008@web.de</a></p>
+  <h2>Bilder und Schriften</h2><p>Räume, Personen und alle Beispielfotos wurden mit künstlicher Intelligenz erzeugt. Die gezeigten Menschen und Orte gibt es nicht. Einzelheiten stehen in den <a href="#ki">KI-Hinweisen</a>. Die Schriften stehen unter freien Lizenzen, Einzelheiten in der Datei LIZENZEN.md.</p>
+</div>
+<div id="ansicht-nutzungsbedingungen" class="ansicht text" hidden>
+  <h1>Nutzungsbedingungen</h1>
+  <p>Stand: 27. Dezember 2026</p>
+  <h2>1. Wer dahintersteht</h2><p>PixYourFrame ist ein Angebot von Max Kober. Anschrift und E-Mail stehen im <a href="#impressum">Impressum</a>. Diese Bedingungen gelten, wenn Du mit PixYourFrame ein Mosaik gestaltest. Vor dem Bestellen oder Speichern bestätigst Du sie mit einem Haken. Gestalten und der Entwurf mit Dartpfeil sind kostenlos. Das Original ohne Dartpfeil kostet Geld. Dafür gelten zusätzlich die Bestellbedingungen, die Du vor dem Bezahlen siehst.</p>
+  <h2>2. Was PixYourFrame macht</h2><p>PixYourFrame ist ein Werkzeug, das in Deinem Browser läuft. Beim Gestalten bleiben Deine Bilder auf Deinem Gerät. Ich bekomme sie nicht zu sehen und kann sie deshalb auch nicht prüfen. Erst wenn Du ein Original bestellst, wird das fertige Mosaik an den Bestellserver übertragen, damit er die Dateien erzeugen kann. Drucke verkaufe ich nicht.</p>
+  <h2>3. Wofür Du verantwortlich bist</h2><p>Du entscheidest, welche Bilder und Texte Du verwendest und was Du mit dem fertigen Mosaik machst. Verwende nur Inhalte, für die Du die nötigen Rechte hast oder deren Nutzung das Gesetz erlaubt. Achte besonders auf:</p>
+  <ul><li>Fotos, auf denen andere Menschen zu erkennen sind, vor allem Kinder</li><li>Fotos, die jemand anderes aufgenommen hat</li><li>Logos, Marken und Vereinswappen</li><li>Bilder aus Filmen, Serien, Spielen und Comics, Kunstwerke, Buch- und Albumcover</li></ul>
+  <p>Inhalte, die gegen Gesetze verstoßen oder andere Menschen herabsetzen, darfst Du mit PixYourFrame nicht verarbeiten.</p>
+  <h2>4. Privat drucken, verkaufen, zeigen</h2><p>Einzelne Ausdrucke für Dich privat können auch bei geschützten Inhalten erlaubt sein. Willst Du ein Mosaik verkaufen, damit werben oder es öffentlich zeigen, brauchst Du in der Regel die Erlaubnis der Rechteinhaber und der abgebildeten Menschen. Kläre das vorher. Eine Druckerei darf einen Auftrag ablehnen.</p>
+  <h2>5. Was an PixYourFrame geschützt ist</h2><p>Name, Logo, Texte, Gestaltung, Programmcode und Film dieser Seite gehören Max Kober, soweit sie nicht unter den Lizenzen anderer stehen. Dein fertiges Mosaik darfst Du drucken lassen, verschenken und zeigen. Punkt 4 gilt auch dabei.</p>
+  <p>Ohne meine schriftliche Erlaubnis nicht gestattet ist:</p>
+  <ul><li>den Dartpfeil und die Abdeckung der Vorschau zu entfernen oder zu umgehen, auch nicht mit KI</li><li>Vorschauen oder Bildschirmfotos zu nutzen, um das Original von Hand, mit Software oder mit KI nachzubauen</li><li>die Seite oder wesentliche Teile davon zu kopieren oder als eigenes Angebot zu betreiben</li><li>Inhalte automatisiert auszulesen oder zum Training von KI zu verwenden</li></ul>
+  <p>Ich behalte mir die Nutzung für Text und Data Mining nach § 44b Absatz 3 UrhG und Artikel 4 Absatz 3 der Richtlinie (EU) 2019/790 ausdrücklich vor. Der Vorbehalt steht auch maschinenlesbar in dieser Seite. Was das Gesetz zwingend erlaubt, bleibt unberührt.</p>
+  <h2>6. KI-Kennzeichnung</h2><p>Räume, Personen und Beispielfotos sind mit KI erzeugt. Das Bild der Szene trägt deshalb ein KI-Zeichen. Entferne es nicht, wenn Du das Bild weitergibst oder veröffentlichst. Einzelheiten stehen in den <a href="#ki">KI-Hinweisen</a>.</p>
+  <h2>7. Ansprüche anderer</h2><p>Verletzt Du schuldhaft Deine Pflichten aus Punkt 3 und macht deshalb jemand berechtigte Ansprüche gegen mich geltend, stellst Du mich davon frei. Dazu gehören auch die notwendigen Kosten meiner Rechtsverteidigung. Das gilt nicht, soweit ich die Rechtsverletzung selbst zu vertreten habe.</p>
+  <h2>8. Meine Haftung</h2><p>Ich hafte unbeschränkt für Vorsatz und grobe Fahrlässigkeit, für Schäden an Leben, Körper und Gesundheit und nach dem Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit hafte ich nur, wenn ich eine wesentliche Pflicht verletze, also eine Pflicht, auf deren Einhaltung Du regelmäßig vertrauen darfst. Die Haftung ist dann auf den typischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist meine Haftung ausgeschlossen.</p><p>Prüfe jede Datei, bevor Du sie drucken lässt. Farben, Rahmen, Raum und Person in der Vorschau dienen nur der Ansicht. Es gibt keinen Anspruch darauf, dass die Seite jederzeit erreichbar ist.</p>
+  <h2>9. Hinweise von Rechteinhabern</h2><p>Bilder von Nutzern liegen nicht auf dieser Seite. Verletzt etwas, das die Seite selbst zeigt, Deine Rechte, dann schreib mir an <a href="mailto:mkober2008@web.de">mkober2008@web.de</a>. Nenne die Stelle und das Recht, um das es geht. Ich prüfe den Hinweis und entferne den Inhalt, wenn er berechtigt ist.</p>
+  <h2>10. Recht</h2><p>Es gilt deutsches Recht. Die englische Fassung dient dem Verständnis, maßgeblich ist die deutsche. Lebst Du in einem anderen Land, bleiben die zwingenden Verbraucherrechte dort bestehen. Ist eine Bestimmung unwirksam, gelten die übrigen weiter.</p>
+</div>
+<div id="ansicht-ki" class="ansicht text" hidden>
+  <h1>KI-Hinweise</h1>
+  <p>Stand: 27. Dezember 2026</p>
+  <p>Hier steht, was auf dieser Seite mit künstlicher Intelligenz entstanden ist, was nicht, und wie Du es erkennst.</p>
+  <h2>So sieht das Zeichen aus</h2>
+  <p class="kizeile"><span class="kimuster"><b>KI</b>Szene mit KI erzeugt</span></p>
+  <p>Es steht in jeder Szene, auf jedem Beispielmosaik und auf den Bildern der Startseite. Im gespeicherten Bild der Szene ist es fest eingebrannt. Zusätzlich steht der Hinweis maschinenlesbar in den Bilddateien, nach dem IPTC-Standard für digitale Quellen.</p>
+  <h2>Was mit KI entstanden ist</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Inhalt</th><th>KI beteiligt?</th><th>Womit und wie</th></tr></thead>
+    <tbody>
+    <tr><th>Räume in den Szenen</th><td>Ja, vollständig</td><td>Erzeugt mit dem Bildgenerator von Canva, danach bearbeitet. Diese Räume gibt es nicht.</td></tr>
+    <tr><th>Personen in den Szenen</th><td>Ja, vollständig</td><td>Erzeugt mit dem Bildgenerator von Canva, danach bearbeitet. Diese Menschen gibt es nicht. Ähnlichkeiten wären Zufall.</td></tr>
+    <tr><th>Beispielfotos und Porträt</th><td>Ja, vollständig</td><td>160 kleine Fotos und das Porträt der lachenden Frau, erzeugt mit dem Bildgenerator von Canva. Sie zeigen keine echten Menschen und Orte.</td></tr>
+    <tr><th>Beispielbilder und Startfilm</th><td>Ja, in Teilen</td><td>Fotos, Raum und Person kommen aus der KI. Das Mosaik daraus hat PixYourFrame berechnet.</td></tr>
+    <tr><th>Texte und Programmcode</th><td>Ja, als Hilfe</td><td>Geschrieben mit dem KI-Assistenten Claude von Anthropic. Verantwortlich für die Seite ist Max Kober.</td></tr>
+    <tr><th>Dein Mosaik</th><td>Nein</td><td>Feste Rechenregeln vergleichen Farben und Helligkeit und setzen jedes Foto an den passenden Platz. Es gibt kein Sprachmodell und kein Training.</td></tr>
+    <tr><th>Deine Bilder</th><td>Nein</td><td>Sie werden weder an eine KI gesendet noch zum Training verwendet.</td></tr>
+    </tbody></table></div>
+  <h2>Warum ich kennzeichne</h2>
+  <p>Seit dem 2. August 2026 gelten die Transparenzpflichten aus Artikel 50 der europäischen KI-Verordnung (EU) 2024/1689. Wer realistisch wirkende Bilder von Personen, Orten oder Ereignissen zeigt, die fälschlich echt erscheinen können, muss offenlegen, dass sie künstlich sind. Das betrifft die Räume, Personen und Beispielfotos auf dieser Seite.</p>
+  <h2>Wenn Du etwas weitergibst</h2>
+  <ul><li><b>Bild der Szene:</b> Lass das KI-Zeichen stehen. Schneidest Du es ab, schreib „Raum und Person mit KI erzeugt“ gut lesbar dazu.</li><li><b>Druckdatei:</b> Ein Mosaik aus Deinen echten Fotos braucht keine KI-Kennzeichnung.</li><li><b>KI-Bilder im Mosaik:</b> Hast Du Bilder verwendet, die selbst mit KI entstanden sind, prüfe, ob Du sie kennzeichnen musst.</li></ul>
+  <h2>Was PixYourFrame nicht macht</h2>
+  <p>Die Seite erkennt keine Gesichter, bewertet keine Menschen, legt keine Profile an und trifft keine Entscheidungen über Dich. Sie enthält keinen Chatbot.</p>
+  <p>Diese Seite informiert über PixYourFrame und ersetzt keine Rechtsberatung.</p>
+</div>
+<div id="ansicht-datenschutz" class="ansicht text" hidden>
+  <h1>Datenschutz</h1>
+  <h2>Verantwortlich</h2><p>Max Kober, Hintere Buchwiese 7, 57586 Weitefeld, <a href="mailto:mkober2008@web.de">mkober2008@web.de</a></p>
+  <h2>Das Wichtigste</h2><ul><li>Es gibt kein Konto und keine Anmeldung.</li><li>Beim Gestalten verlassen Deine Bilder Dein Gerät nicht.</li><li>Es gibt keine Cookies, keine Werbung und keine Profile.</li></ul>
+  <h2>Deine Bilder beim Gestalten</h2><p>Hauptbild, Fotos und Mosaik werden ausschließlich in Deinem Browser verarbeitet. Sie werden nicht übertragen und nicht gespeichert. Schließt Du den Tab, sind sie aus dem Speicher der Seite verschwunden, Deine Originale bleiben unberührt.</p>
+  <h2>Wenn Du ein Original bestellst</h2><p>Erst mit der Bestellung wird das fertige Mosaik mit den darin verwendeten Fotos an den Bestellserver übertragen. Er erzeugt daraus Deine Dateien. Welche Angaben dabei verarbeitet und wann sie gelöscht werden, steht in den Hinweisen zur Bestellung, die Du vor dem Bezahlen siehst. Bestellungen sind noch nicht freigeschaltet.</p>
+  <h2>Entwurf merken</h2><p>Deine Einstellungen bleiben nur erhalten, solange der Browser-Tab offen ist. Sie liegen im Sitzungsspeicher Deines Browsers. Willst Du sie später wiederfinden, setz den Haken. Bilder gehören nicht dazu, die wählst Du dann neu aus.</p><p><label class="haken"><input type="checkbox" data-merken><span>Einstellungen auf diesem Gerät merken</span></label></p><p><button type="button" class="knopf rand" id="entwurfloeschen">Entwurf jetzt löschen</button> <span id="geloescht" role="status"></span></p><p>Damit die Seite auch ohne Netz startet, speichert der Browser außerdem ihre Dateien. Angaben über Dich sind darin nicht enthalten.</p>
+  <h2>Aufruf der Seite</h2><p>Die Seite liegt bei GitHub Pages, einem Dienst der GitHub Inc., USA. Beim Aufruf verarbeitet GitHub Deine IP-Adresse, um die Seite auszuliefern und den Betrieb zu sichern. Rechtsgrundlage ist Artikel 6 Absatz 1 Buchstabe f DSGVO, das berechtigte Interesse daran, die Seite sicher und zuverlässig bereitzustellen. Dabei können Daten in die USA gelangen. GitHub ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert. Einzelheiten stehen in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+  <h2>Keine Statistik</h2><p>Die Seite zählt keine Besuche und bindet keine fremden Dienste ein. Alle Schriften werden von der Seite selbst geladen.</p>
+  <h2>Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. In Rheinland-Pfalz ist das der Landesbeauftragte für den Datenschutz und die Informationsfreiheit.</p>
+</div>
+</main>
+
+<footer class="fuss"><p>© 2026 Max Kober. <a href="#ki">Räume, Personen und Beispielfotos sind mit KI erzeugt.</a></p><nav aria-label="Rechtliches"><button type="button" class="linkknopf" id="filmnochmal">Startfilm ansehen</button><a href="#nutzungsbedingungen">Nutzungsbedingungen</a><a href="#ki">KI-Hinweise</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav></footer>
+
+<script src="js/mosaik.js?v=1"></script>
+<script src="js/export.js?v=1"></script>
+<script src="js/scene.js?v=1"></script>
+<script src="js/farben.js?v=1"></script>
+<script src="js/grund.js?v=1"></script>
+<script src="js/buehne.js?v=1"></script>
+<script src="js/pfeil.js?v=1"></script>
+<script src="js/schutz.js?v=1"></script>
+<script src="js/beispiele.js?v=1"></script>
+<script src="js/kasse.js?v=1" data-server=""></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
