@@ -1,4 +1,4 @@
-/* PixYourFrame – Startfilm, rund 13 Sekunden: Einzelne Fotos fliegen herein und setzen sich zu einem großen Bild zusammen.
+/* MosaicTopic – Startfilm, rund 13 Sekunden: Einzelne Fotos fliegen herein und setzen sich zu einem großen Bild zusammen.
    Dann fährt die Kamera nah heran, danach Marke und Seite. Jedes Tippen überspringt den Film, gespeichert wird nichts. */
 (function (root) {
   'use strict';
@@ -57,8 +57,9 @@
       var f = back(pr(v, .42, .2)); if (v > .42) { x.save(); x.translate(X + (b2 + l) * px, y2); x.scale(f, f); x.fillText(w[2], 0, 0); x.restore(); }
     }
     function marke(u) {
-      var s = 'PixYourFrame', px = Math.min(W * .085, H * .17), qa = pr(u, 0, .2), q = u < .34 ? 0 : back(pr(u, .34, .18)); x.font = px + 'px Dela, system-ui, sans-serif'; var w = x.measureText(s).width, x0 = (W - w) / 2, Y = H * .5 + px * .3, m = x0 + w * .5413, n = px * .09, txt = s.slice(0, Math.ceil(s.length * qa));
-      function teil(l) { x.save(); if (!l) x.translate(px * .045 * q, px * .13 * q); x.beginPath(); if (l) { x.moveTo(0, Y - px * 1.4); x.lineTo(m + n, Y - px * 1.4); x.lineTo(m - n, Y + px * .6); x.lineTo(0, Y + px * .6); } else { x.moveTo(m + n, Y - px * 1.4); x.lineTo(W, Y - px * 1.4); x.lineTo(W, Y + px * .6); x.lineTo(m - n, Y + px * .6); } x.clip(); x.fillStyle = G; x.fillText(txt, x0, Y); x.restore(); } if (txt) { teil(1); teil(0); }
+      var s = 'MosaicTopic', px = Math.min(W * .085, H * .17), qa = pr(u, 0, .2), q = u < .34 ? 0 : back(pr(u, .34, .18)); x.font = px + 'px Dela, system-ui, sans-serif'; var w = x.measureText(s).width, x0 = (W - w) / 2, Y = H * .5 + px * .3, m = x0 + w * .5757, n = px * .09, txt = s.slice(0, Math.ceil(s.length * qa));
+      /* c und T stehen dicht: Der Name wird deshalb zwischen den Wörtern geteilt, nicht schräg geschnitten */
+      function teil(l) { var k = 6, r = l ? txt.slice(0, k) : txt.slice(k); if (!r) return; x.save(); if (!l) x.translate(px * .045 * q, px * .13 * q); x.fillStyle = G; x.fillText(r, l ? x0 : x0 + w * .5757, Y); x.restore(); } if (txt) { teil(1); teil(0); }
       var bq = back(pr(u, .36, .24)); if (u > .36 && BI.complete && BI.naturalWidth) { var bh = px * 1.15 * bq; x.drawImage(BI, W / 2 - bh / 2, Y - px * 1.62 - bh / 2, bh, bh); }
       var b = pr(u, .24, .12); if (b > 0 && b < 1) { x.strokeStyle = WS; x.lineWidth = px * .06; x.beginPath(); x.moveTo(m + n * 2, Y - px * 2); x.lineTo(m + n * 2 - n * 4 * b, Y - px * 2 + px * 3.2 * b); x.stroke(); }
       if (qa > 0 && qa < 1) { x.fillStyle = WS; x.fillRect(x0 + x.measureText(txt).width + px * .06, Y - px * .82, px * .07, px * .95); }

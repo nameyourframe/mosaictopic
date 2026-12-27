@@ -1,4 +1,4 @@
-/* PixYourFrame – Bühne: Vorschau mit Zoom, Verschieben, Anfassen des Drucks und Animationen */
+/* MosaicTopic – Bühne: Vorschau mit Zoom, Verschieben, Anfassen des Drucks und Animationen */
 (function (root) {
   'use strict';
   var RED = matchMedia('(prefers-reduced-motion:reduce)');

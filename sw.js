@@ -1,5 +1,5 @@
-/* PixYourFrame – Dateien für den Start ohne Netz merken. Neueste Fassung aus dem Netz hat immer Vorrang. */
-var C = 'pixyourframe';
+/* MosaicTopic – Dateien für den Start ohne Netz merken. Neueste Fassung aus dem Netz hat immer Vorrang. */
+var C = 'mosaictopic';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function (e) {

@@ -1,4 +1,4 @@
-/* PixYourFrame – rechnet das Mosaik neben der Seite her, damit sie bedienbar bleibt. Nichts davon verlässt den Browser. */
+/* MosaicTopic – rechnet das Mosaik neben der Seite her, damit sie bedienbar bleibt. Nichts davon verlässt den Browser. */
 importScripts('mosaik.js' + self.location.search);
 self.onmessage = function (e) {
   var q = e.data; try {

@@ -1,4 +1,4 @@
-/* PixYourFrame
+/* MosaicTopic
    Zwei Farben: Gelb und Schwarz. Weiter geht es gelb auf schwarz, zurück schwarz auf gelb. Ausgewähltes steht gelb auf schwarz oder liegt auf Gelb. Kanten sind geschnitten, nicht gerundet. */
 @font-face{font-family:Figtree;src:url(../fonts/figtree-400.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree-700.ttf);font-weight:700;font-display:swap}
@@ -164,3 +164,5 @@ progress{appearance:none;-webkit-appearance:none;height:14px;border:2px solid va
 @media (min-width:1001px) and (pointer:coarse){.auftakt h1{font-size:clamp(1.9rem,3.9vw,3.4rem)}.auftakt .unterzeile{font-size:1.2rem}.vtext{font-size:1.15rem;padding:7px 14px}.vhinweis{font-size:1.2rem;padding:11px 18px}.bandbild{width:clamp(130px,20vh,240px)}}
 html.handy{scrollbar-width:none}html.handy::-webkit-scrollbar{display:none}
 @media (max-width:640px){html[lang=de] #ansicht-nutzungsbedingungen h1{font-size:min(6.2vw,2.4rem)}}
+/* Schriftzug: c und T stehen dicht, deshalb zwischen den Wörtern geteilt statt schräg geschnitten */
+.schnitt[data-t=MosaicTopic]{display:flex}.schnitt[data-t=MosaicTopic]::before{content:'Mosaic';clip-path:none}.schnitt[data-t=MosaicTopic]::after{content:'Topic';position:static;clip-path:none}

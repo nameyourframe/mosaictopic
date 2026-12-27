@@ -1,4 +1,4 @@
-/* PixYourFrame – Studio: links arbeiten, in der Mitte die Namen, rechts die Vorschau. Flächen sind weiß, Linien trennen. */
+/* MosaicTopic – Studio: links arbeiten, in der Mitte die Namen, rechts die Vorschau. Flächen sind weiß, Linien trennen. */
 .im-studio{--skala:0px}.im-studio .fuss{display:none}.im-studio .kopf{--kopf:calc(56px + var(--oben))}html.im-studio{--kopf:calc(56px + var(--oben));scroll-padding-top:calc(var(--kopf) + var(--skala) + 12px)}
 [tabindex="-1"]:focus-visible{outline:0!important;box-shadow:none!important}.studio h2{font-size:1.55rem;outline:0}.studio h3{font-size:1.02rem;margin:0 0 8px;outline:0}.klein:not(.knopf){font-size:.94rem;color:var(--grau);line-height:1.4}
 
@@ -276,7 +276,7 @@ progress{width:100%;margin-top:12px}
 
 /* Ein einziger Name: das Feld nutzt die ganze Breite, die Knöpfe stehen darunter */
 @media (min-width:1100px){.kompakt .namenliste li:only-child{height:auto;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:54px 48px;gap:6px 6px;padding-right:0}.kompakt .namenliste li:only-child input[type=text]{grid-column:1/-1;grid-row:1}.kompakt .namenliste li:only-child .nkreihe{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);height:100%}.kompakt .namenliste li:only-child .nk{width:100%}.kompakt .namenliste li:only-child .minus{grid-column:2;grid-row:2}}
-/* ---------- PixYourFrame: Hauptbild, Fotos, Kacheln ---------- */
+/* ---------- MosaicTopic: Hauptbild, Fotos, Kacheln ---------- */
 .hauptfeld{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px;border:2px solid var(--tinte);padding:12px}.hauptfeld canvas{display:block;width:100%;height:auto;max-height:190px;object-fit:contain;border:2px solid var(--tinte);background:#fff}.hauptfeld>div>*{margin-top:0}.hauptfeld .klein,.hauptfeld .rechtezeile{margin:8px 0 0}.hauptfeld .meldung:empty{display:none}.hauptfeld.da{border-color:transparent;padding:0}.drueber{outline:4px dashed var(--tinte);outline-offset:-6px}
 .kachelwahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.kachelwahl button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:92px;padding:9px 4px 7px;background:#fff;border:2px solid #c9c6c0;border-radius:var(--kante);font-weight:700;font-size:.86rem;line-height:1.12;color:var(--tinte)}.kachelwahl svg,.kachelwahl canvas{width:48px;height:48px;fill:var(--tinte);flex:none}.kachelwahl button[aria-pressed=true]{background:var(--gelb);border-color:var(--tinte);box-shadow:inset 0 0 0 1px var(--tinte)}@media(hover:hover){.kachelwahl button:hover{border-color:var(--tinte)}}.kachelwahl span{hyphens:auto;overflow-wrap:anywhere}
 #wortfeld{margin:12px 0}.aussenwahl+*+div,.aussenwahl~div{margin-top:12px}

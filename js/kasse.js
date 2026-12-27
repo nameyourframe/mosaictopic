@@ -1,4 +1,4 @@
-/* PixYourFrame – Bestellen: Fenster mit Anschrift, Zahlungsart und Zusammenfassung. Bezahlt wird bei PayPal, der Server stellt die Rechnung aus und verschickt die Dateien.
+/* MosaicTopic – Bestellen: Fenster mit Anschrift, Zahlungsart und Zusammenfassung. Bezahlt wird bei PayPal, der Server stellt die Rechnung aus und verschickt die Dateien.
    data-server = Adresse des Bestellservers. Ist sie leer, zeigt das Fenster den Ablauf und sagt, dass Bestellungen bald öffnen.
    Mit ?testkasse in der Adresse lässt sich der ganze Ablauf ausprobieren: Es wird nichts bezahlt, nichts übertragen, nichts verschickt. PayPal wird erst geladen, wenn das Fenster aufgeht. */
 (function (root) {

@@ -1,4 +1,4 @@
-/* PixYourFrame – Oberfläche. Aufbau und Bedienung wie bei NameYourFrame */
+/* MosaicTopic – Oberfläche. Aufbau und Bedienung wie bei NameYourFrame */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -35,7 +35,7 @@
     return (FORMATE[p] || FORMATE.platte).map(function (g) { return [g[0], g[1].split(/ (?=(?:DIN |Maxi|Film|Welt|City|\d+ × |[\d.]+x[\d.]+(?: |$)))/).map(function (t) { var q = t.split('='), m = q[q.length - 1].split('x'); return { b: +m[0], h: +m[1], n: q.length > 1 ? q[0] : '' }; })]; });
   }
   var CLOTH = [['#ffffff', 'Weiß'], ['#1c1c20', 'Schwarz'], ['#8d9096', 'Grau meliert'], ['#f1e8d6', 'Natur'], ['#1f2f55', 'Marineblau'], ['#2f6fb3', 'Blau'], ['#7a1f2b', 'Bordeaux'], ['#c62a22', 'Rot'], ['#23483f', 'Tannengrün'], ['#7f8f5a', 'Oliv'], ['#e2701e', 'Orange'], ['#ffcf1a', 'Gelb'], ['#e9b6c4', 'Rosa'], ['#5b3a7a', 'Violett']];
-  var NAME = 'pixyourframe', MIND = 30, HOECHST = 1000, ALT = {};
+  var NAME = 'mosaictopic', MIND = 30, HOECHST = 1000, ALT = {};
   /* Alles auf einer Seite: Kategorien zum Auf- und Zuklappen. „alle“ heißt: alles zugeklappt */
   var ALLE = ['produkt', 'haupt', 'fotos', 'kacheln', 'farben', 'datei', 'alle'], SICHT = { produkt: 'szene', haupt: 'motiv', fotos: 'motiv', kacheln: 'motiv', farben: 'motiv', datei: 'szene' };
   var KACHELN = [['quadrat', 'Quadrat'], ['quer', 'Querformat'], ['hoch', 'Hochformat'], ['ziegel', 'Ziegel'], ['parkett', 'Parkett'], ['detail', 'Groß und klein'], ['wabe', 'Wabe'], ['kreis', 'Kreis'], ['raute', 'Raute'], ['dreieck', 'Dreieck'], ['puzzle', 'Puzzle'], ['herz', 'Herz'], ['chaos', 'Hingeworfen']];
@@ -555,7 +555,7 @@
     function flaeche() { var k = 1800 / Math.max(W, H), c = Pfeil.mk(W * k, H * k), x = c.getContext('2d'), w1 = Pfeil.mk(4, 4), y = w1.getContext('2d'); y.fillStyle = '#fff'; y.fillRect(0, 0, 4, 4); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); var t = Pfeil.mk(c.width, c.height); Mosaik.male(t.getContext('2d'), P, function () { return w1; }, { k: k, x: 0, y: 0, fuge: S.fuge, eck: S.eck / 100, rahmen: S.rahmen, rahmenfarbe: '#000000', schatten: 0, ton: 0 }); x.drawImage(t, 0, 0); return c; }
   }
   function bestelldaten(nurSchau) {
-    var L = layout(), d = { shop: 'pyf', titel: T('Fotomosaik'), masse: isCloth() ? de(L.w) + ' × ' + de(L.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: T('mosaik') + '-' + S.form }; if (nurSchau) { d.vorschau = schau(480); return d; }
+    var L = layout(), d = { shop: 'mosaik', titel: T('Fotomosaik'), masse: isCloth() ? de(L.w) + ' × ' + de(L.h) + ' cm' : de(S.wcm) + ' × ' + de(S.hcm) + ' cm', dpi: S.dpi, datei: T('mosaik') + '-' + S.form }; if (nurSchau) { d.vorschau = schau(480); return d; }
     return svgText().then(function (a) { d.svg = a.svg; d.hintergrund = a.hintergrund; return d; });
   }
   $('#speichern').onclick = function () { if (!R.plan || !R.haupt || R.fotos.length < MIND || !$('#agbja').checked || !KASSE) return; KASSE.oeffnen(bestelldaten); };

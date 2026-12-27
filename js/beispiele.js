@@ -1,4 +1,4 @@
-/* PixYourFrame – fertige Beispiele. bild = Nummer eines Beispielfotos als Hauptbild, ohne bild das Porträt */
+/* MosaicTopic – fertige Beispiele. bild = Nummer eines Beispielfotos als Hauptbild, ohne bild das Porträt */
 window.BEISPIELE = [
   { id: 'portraet', titel: 'Mein Lachen', s: { product: 'leinwand', wcm: 80, hcm: 60, room: 'wohnzimmer', form: 'quadrat', kachel: 20 } },
   { id: 'hund', titel: 'Bester Freund', bild: 128, s: { product: 'poster', wcm: 60, hcm: 60, room: 'arbeitszimmer', form: 'wabe', kachel: 18, frame: 'eiche' } },

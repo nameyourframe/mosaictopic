@@ -1,4 +1,4 @@
-# PixYourFrame
+# MosaicTopic
 
 Setzt viele eigene Fotos zu einem großen Bild zusammen und bereitet druckfertige Dateien für Leinwand, Poster, Acrylglas, Metall, T-Shirt, Pullover und Hoodie vor. Alles läuft im Browser, beim Gestalten wird nichts übertragen.
 
