@@ -296,3 +296,4 @@ progress{width:100%;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.wartemosaik i{animation:none}}
 #fotobox .fotozeilenstand{max-width:none;position:static;width:auto;text-wrap:wrap}
 #fotoplatz1 .namenboxkopf{display:none}
+@media (max-width:1099px){#fotoplatz1 #fotobox{padding-top:14px}}

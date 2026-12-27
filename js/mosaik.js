@@ -20,8 +20,10 @@
  *     o = { k (px je mm), x, y (Versatz px), y0, y1 (Streifen in px des ctx), fuge (mm, sonst plan.fuge),
  *           eck 0..1, rahmen (mm), rahmenfarbe, schatten 0..1 (nur chaos), ton 0..1, loch (Path2D in mm) }
  *     Der Ton wirkt nur auf die Fotos, nicht auf Rahmen, Fugen und Hintergrund.
- * Mosaik.masse(plan, nr, fuge, rahmen)    gezeichnete Größe einer Kachel für eigenes SVG:
- *     { w, h, dy (Umriss und Versatz seiner Mitte), iw, ih, idy (Fotobereich im Rahmen), bw, bh (Rechteck des Fotos) }
+ * Mosaik.masse(plan, nr, fuge, rahmen, bildB, bildH)   gezeichnete Größe einer Kachel für eigenes SVG:
+ *     { w, h, dy (Umriss und Versatz seiner Mitte), iw, ih, idy (Fotobereich im Rahmen), bw, bh (Rechteck des Fotos),
+ *       sx, sy, sw, sh (Ausschnitt in px des Fotos, wenn bildB/bildH angegeben) }
+ *     auftrag.labor = { ... } überschreibt interne Stellgrößen (nur für Versuche).
  *
  * Verfahren: Vergleich in Oklab auf einem 6x6-Raster je Kachel (Mittelwert plus gewichtete Kosinus-Anteile der
  * Zeichnung), bis zu 46 Ausschnitte je Foto (Zoom bis 1,6, Lage, Spiegelung). Helle Fotos dürfen abgedunkelt
@@ -607,7 +609,7 @@ function kurveBauen(zielL, fotoL, s, km) {
   var tLo = quant(zielL, 0.03), tHi = quant(zielL, 0.97), fLo = quant(fotoL, 0.08) * km - 0.06, fHi = quant(fotoL, 0.92) + 0.11;
   var mid = (Math.max(tLo, fLo) + Math.min(tHi, fHi)) / 2;
   if (!(mid > tLo + 0.02 && mid < tHi - 0.02)) mid = (tLo + tHi) / 2;
-  var dLo = Math.min(Math.max(0, fLo - tLo) * s, 0.5 * (mid - tLo)), dHi = Math.min(Math.max(0, tHi - fHi) * s, 0.5 * (tHi - mid));
+  var dLo = Math.min(Math.max(0, fLo - tLo) * s, 0.5 * (mid - tLo), 0.07), dHi = Math.min(Math.max(0, tHi - fHi) * s, 0.5 * (tHi - mid), 0.07);
   for (k = 0; k <= 64; k++) {
     var L = k / 64, u;
     if (L < mid) { u = klemm((mid - L) / Math.max(1e-3, mid - tLo), 0, 1); ku[k] = L + dLo * u * u * (3 - 2 * u); }
@@ -764,7 +766,7 @@ function suche(P, K, Q, C, F, bis, fort) {
       if (ii === 64) t0 = jz;                    // die ersten Kacheln nicht mitzählen (Anlauf)
       else if (ii === 192 || (ii & 1023) === 0 && ii) {
         var rest = (jz - t0) / (ii - 64) * (n - ii), frei = bis - jz;
-        while (rest > frei && stufe < 3) { stufe++; rest *= 0.6; M1 = Math.max(12, Math.round(M1 * 0.65)); NV1 = Math.max(3, Math.round(NV1 * 0.7)); }
+        while (rest > frei && stufe < 3) { stufe++; rest *= 0.6; M1 = Math.max(20, Math.round(M1 * 0.8)); NV1 = Math.max(3, Math.round(NV1 * 0.7)); }
       }
       if (!schnell && jz > bis) schnell = true;
       if ((ii & 255) === 0) fort(0.2 + 0.4 * ii / n);
@@ -774,7 +776,7 @@ function suche(P, K, Q, C, F, bis, fort) {
     for (k = 0; k < D; k++) qm[k] = q[o + k] * SGN[k];
     var q0 = q[o], q1 = q[o + 1], q2 = q[o + 2], q3 = q[o + 3], q4 = q[o + 4], q5 = q[o + 5], q6 = q[o + 6], q7 = q[o + 7];
     var r3 = qm[3], r4 = qm[4], r5 = qm[5], r6 = qm[6], r7 = qm[7];
-    var nt = 0, thr = Infinity, m1 = schnell ? Math.min(M1, 12) : M1;
+    var nt = 0, thr = Infinity, m1 = schnell ? Math.min(M1, 16) : M1;
     var lo = 0, hi = Na;
     while (lo < hi) { var mid = (lo + hi) >> 1; if (mL[mid] < q0) lo = mid + 1; else hi = mid; }
     hi = lo; lo--;
@@ -835,7 +837,8 @@ function suche(P, K, Q, C, F, bis, fort) {
     for (a = 1; a < nt; a++) { v = ix[a]; b = a; while (b > 0 && eD[ix[b - 1]] > eD[v]) { ix[b] = ix[b - 1]; b--; } ix[b] = v; }
     var cnt = Math.min(nt, Mx);
     lN[t] = cnt;
-    for (a = 0; a < cnt; a++) { v = ix[a]; lF[t * Mx + a] = tP[v]; lC[t * Mx + a] = eC[v]; lD[t * Mx + a] = eD[v]; lK[t * Mx + a] = eK[v]; }
+    var wt = 1 + P.wg * (Q.wichtig[t] - 0.5);
+    for (a = 0; a < cnt; a++) { v = ix[a]; lF[t * Mx + a] = tP[v]; lC[t * Mx + a] = eC[v]; lD[t * Mx + a] = eD[v] * wt; lK[t * Mx + a] = eK[v]; }
   }
   return { mx: Mx, lF: lF, lC: lC, lD: lD, lK: lK, lN: lN, stufe: stufe };
 }
@@ -882,7 +885,7 @@ function zuordnen(P, K, Q, C, Li, F, rnd, bis, fort) {
   function loese(t) { var p = wF[t], o = orte[p], i = o.indexOf(t); o[i] = o[o.length - 1]; o.pop(); nutz[p]--; wF[t] = -1; }
   function verboten(t, p) { return verbot !== null && verbot[t] !== undefined && verbot[t].indexOf(p) >= 0; }
   function genau(t, p, grenze) {
-    var S = C[K.klasse[t]], cand = S.cand, st = S.strafe, o = t * D, bd = grenze, bc = -1, bk = 1, q0 = q[o], v, k, s, df, b, c0, kp, e;
+    var S = C[K.klasse[t]], cand = S.cand, st = S.strafe, o = t * D, bd = grenze / (1 + P.wg * (Q.wichtig[t] - 0.5)), bc = -1, bk = 1, q0 = q[o], v, k, s, df, b, c0, kp, e;
     for (v = S.von[p]; v < S.von[p + 1]; v++) {
       b = v * D; c0 = cand[b];
       if (c0 > q0 && KM < 1) { kp = (c0 * q0 + LK) / (c0 * c0 + LK); if (kp < KM) kp = KM; e = st[v] + LK * (1 - kp) * (1 - kp); } else { kp = 1; e = st[v]; }
@@ -896,13 +899,13 @@ function zuordnen(P, K, Q, C, Li, F, rnd, bis, fort) {
       }
     }
     if (bc < 0) return false;
-    gC = bc; gD = bd; gK = bk; return true;
+    gC = bc; gD = bd * (1 + P.wg * (Q.wichtig[t] - 0.5)); gK = bk; return true;
   }
   function grob(S, p, t) {
     var b = S.von[p] * D1, o = t * D, c0 = S.pre[b], q0 = q[o], kp = 1, s = 0, k, df;
     if (c0 > q0 && KM < 1) { kp = (c0 * q0 + LK) / (c0 * c0 + LK); if (kp < KM) kp = KM; s = LK * (1 - kp) * (1 - kp); }
     for (k = 0; k < D1; k++) { df = kp * S.pre[b + k] - q[o + k]; s += df * df; }
-    return s;
+    return s * (1 + P.wg * (Q.wichtig[t] - 0.5));
   }
   function notwahl(t) {
     var S = C[K.klasse[t]], best = Infinity, bp = -1, p, s;
@@ -1121,6 +1124,9 @@ function tonBauen(P, Z, K, Q, A, merk) {
     for (c = 0; c < 3; c++) kC[t * 3 + c] = am > 1e-5 ? klemm(sP[t * 3 + c] + (kS[t * 3 + c] - sP[t * 3 + c]) / am, 0, 1) : 0;
   }
   // je Punkt: Grundton plus Zeichnung des Hauptbilds, wieder mit kleinster Deckkraft
+  // (bei gemischten Größen scheint in großen Kacheln mehr durch, in kleinen weniger)
+  var dg = null;
+  if (K.form === 'detail' && du > 0 && du < 1) { dg = new Float32Array(n); for (t = 0; t < n; t++) dg[t] = 1 - Math.pow(1 - du, klemm(Math.sqrt(K.w[t] * K.h[t]) / K.pitch, 0.5, 3)); }
   var rgba = new Uint8ClampedArray(np * 4), Fs = new Float32Array(np * 3), sA = 0, nA = 0, sv = new Float32Array(3);
   for (i = 0; i < np; i++) {
     t = own[i];
@@ -1128,7 +1134,7 @@ function tonBauen(P, Z, K, Q, A, merk) {
     var ak = kA[t], am2 = 0;
     for (c = 0; c < 3; c++) {
       var pb = Pf[i * 3 + c], sb = (1 - ak) * pb + ak * kC[t * 3 + c];
-      if (gut[i] && du > 0) sb += du * ((Tz[i * 3 + c] - sT[t * 3 + c]) - (sb - kS[t * 3 + c]));
+      if (gut[i] && du > 0) sb += (dg ? dg[t] : du) * ((Tz[i * 3 + c] - sT[t * 3 + c]) - (sb - kS[t * 3 + c]));
       sb = klemm(sb, 0, 1); sv[c] = sb;
       var a = sb > pb ? (sb - pb) / Math.max(1e-4, 1 - pb) : (pb - sb) / Math.max(1e-4, pb);
       if (a > am2) am2 = a;
@@ -1222,7 +1228,7 @@ function param(au) {
   P.m1 = P.zeit >= 2500 ? 72 : 44; P.mx = P.zeit >= 2500 ? 56 : 32;   // Fotos je Kachel nach Vorauswahl und in der Liste
   P.lu = 0.003; P.lp = 0.04; P.lf = 0.004; P.la = 0.05; P.tonR = 0;   // Preise: Übernutzung, Nähe gleicher Fotos, Lieblingsfoto, Pflichtnutzung
   P.beta = 30; P.ac = 1; P.bunt = 0.6; P.kappe = 0.03;   // Gewichte der Zeichnung, Kappe für den Restfehler nach dem Ton
-  P.sa = 0.001; P.so = 0.0007;                           // Strafen: kleiner Ausschnitt, Ausschnitt abseits der Zeichnung
+  P.wg = 0.5; P.sa = 0.001; P.so = 0.0007;                           // Strafen: kleiner Ausschnitt, Ausschnitt abseits der Zeichnung
   P.km = 1 - 0.5 * Math.min(1, 2 * f); P.lk = 0.016;   // stärkstes Abdunkeln (Oklab-Faktor) und sein Preis
   for (var k in lb) if (Object.prototype.hasOwnProperty.call(lb, k)) P[k] = lb[k];
   return P;
@@ -1251,7 +1257,8 @@ M.plane = function (au, fort) {
   var t1 = jetzt();
   var Li = suche(P, K, Q, C, F, t0 + P.zeit * 0.5, fort);
   var t2 = jetzt();
-  var A = zuordnen(P, K, Q, C, Li, F, rnd, t0 + P.zeit - (40 + n * 0.035), fort);
+  // Zeit für das Ton-Bild freihalten: es braucht etwa das 1,4-Fache der Vorbereitung
+  var A = zuordnen(P, K, Q, C, Li, F, rnd, t0 + P.zeit - Math.max(50, 1.4 * (t1 - t0)), fort);
   var t3 = jetzt();
   fort(0.9);
   for (t = 0; t < n; t++) {
@@ -1289,10 +1296,20 @@ function innen(form, zw, zh, art, rahmen) {
   return [zw * s, zh * s, form === 'dreieck' ? ((art & 1) ? -1 : 1) * zh / 6 * (1 - s) : 0];
 }
 // Gezeichnete Größe einer Kachel: w/h Umriss, dy Versatz der Mitte, iw/ih/idy Fotobereich im Rahmen, bw/bh Rechteck, in das das Foto gelegt wird
-M.masse = function (plan, nr, fuge, rahmen) {
+// Mit bildB/bildH (Größe des Fotos in px) kommt der Ausschnitt sx, sy, sw, sh in px dazu, passend zum Seitenverhältnis von bw:bh.
+M.masse = function (plan, nr, fuge, rahmen, bildB, bildH) {
   var a = plan.art ? plan.art[nr] : 0, m = masse(plan.form, plan.w[nr], plan.h[nr], a, fuge == null ? plan.fuge : fuge), q = innen(plan.form, m[0], m[1], a, rahmen || 0), rf = plan.rf || 1;
-  return { w: m[0], h: m[1], dy: m[2], iw: q[0], ih: q[1], idy: q[2], bw: q[0] * rf, bh: q[1] * rf };
+  var r = { w: m[0], h: m[1], dy: m[2], iw: q[0], ih: q[1], idy: q[2], bw: q[0] * rf, bh: q[1] * rf };
+  if (bildB > 0 && bildH > 0) { ausschnitt(plan, nr, bildB, bildH, r.bw / r.bh); r.sx = AS[0]; r.sy = AS[1]; r.sw = AS[2]; r.sh = AS[3]; }
+  return r;
 };
+// Ausschnitt in Bildpunkten des Fotos, auf das Seitenverhältnis des Zielrechtecks gebracht (nichts wird verzerrt)
+var AS = [0, 0, 0, 0];
+function ausschnitt(plan, i, bw, bh, ad) {
+  var sx = plan.sx[i] * bw, sy = plan.sy[i] * bh, sw = plan.sw[i] * bw, sh = plan.sh[i] * bh, nn;
+  if (sw / sh > ad) { nn = sh * ad; sx += (sw - nn) / 2; sw = nn; } else { nn = sw / ad; sy += (sh - nn) / 2; sh = nn; }
+  AS[0] = sx; AS[1] = sy; AS[2] = sw; AS[3] = sh;
+}
 var EB = null;
 function flaeche(w, h) {
   if (!EB) {
@@ -1345,10 +1362,8 @@ M.male = function (ctx, plan, bild, o) {
       var img = modus === 1 ? null : bild(plan.foto[i]), mf = 'rgb(' + plan.farbe[i * 3] + ',' + plan.farbe[i * 3 + 1] + ',' + plan.farbe[i * 3 + 2] + ')';
       var sx = 0, sy = 0, sw = 0, sh = 0, dw = iw * rf, dh = ih * rf;
       if (img) {
-        var bw = img.naturalWidth || img.videoWidth || img.width, bh = img.naturalHeight || img.videoHeight || img.height;
-        sx = plan.sx[i] * bw; sy = plan.sy[i] * bh; sw = plan.sw[i] * bw; sh = plan.sh[i] * bh;
-        var ad = dw / dh, ac = sw / sh, nn;
-        if (ac > ad) { nn = sh * ad; sx += (sw - nn) / 2; sw = nn; } else { nn = sw / ad; sy += (sh - nn) / 2; sh = nn; }
+        ausschnitt(plan, i, img.naturalWidth || img.videoWidth || img.width, img.naturalHeight || img.videoHeight || img.height, dw / dh);
+        sx = AS[0]; sy = AS[1]; sw = AS[2]; sh = AS[3];
       }
       if (recht && !eck && !dr && gerade && !schatten) {
         var X0, X1, Y0, Y1;
@@ -1405,7 +1420,9 @@ M.male = function (ctx, plan, bild, o) {
   if (mitTon) {
     g.globalCompositeOperation = 'source-atop'; g.globalAlpha = tonF; g.imageSmoothingEnabled = true;
     try { g.imageSmoothingQuality = 'low'; } catch (e) {}
-    g.drawImage(tonBild(plan), ox, oy, BW, BH);
+    // nur die Zeilen des Tons, die der Streifen braucht (mit Rand, damit das Weichzeichnen überall gleich rechnet)
+    var tb = tonBild(plan), tz = plan.ton.h, ta = klemm(Math.floor((y0 - oy) / BH * tz) - 2, 0, tz - 1), te = klemm(Math.ceil((y1 - oy) / BH * tz) + 2, ta + 1, tz);
+    g.drawImage(tb, 0, ta, plan.ton.w, te - ta, ox, oy + ta * BH / tz, BW, (te - ta) * BH / tz);
     g.globalAlpha = 1;
   }
   if (o.loch) { g.globalCompositeOperation = 'destination-out'; g.translate(ox, oy); g.scale(k, k); g.fillStyle = '#000'; g.fill(o.loch); }
